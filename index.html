@@ -336,6 +336,9 @@ async function entrar(){const m=document.getElementById("mail").value.trim().toL
   if(d.a.includes(h)){E.mail=m;E.ok=h;guardar();arrancar()}
   else msg.innerHTML="No encontramos ese mail entre las compras. Si compraste hace minutos, espera un ratito y vuelve a intentar, o escríbenos a soporteibooks@gmail.com."}
  catch(e){msg.textContent="No pudimos conectarnos. Revisa tu internet y vuelve a intentar."}}
+async function porLink(){const m=location.hash.match(/^#acceso=([\w-]+)/);if(!m)return false;
+ try{const d=await (await fetch("datos.json?"+Date.now())).json();const h=await sha(d.sal+"llave:"+m[1]);
+  if(d.k&&d.k.includes(h)){E.ok=h;E.mail=E.mail||"link";guardar();history.replaceState(null,"","#hoy");return true}}catch(e){}return false}
 function salir(){delete E.ok;guardar();location.reload()}
 
 /* ===================== NAVEGACIÓN ===================== */
@@ -495,7 +498,7 @@ function pintarYo(){document.getElementById("yo-nom").textContent=E.nombre;const
  const w=[],x=new Date();x.setDate(x.getDate()-6);for(let i=0;i<7;i++){const k=hoyISO(x);w.push(`<i class="${h[k]?"h":""} ${k===hoyISO()?"a":""}">${"DLMMJVS"[x.getDay()]}</i>`);x.setDate(x.getDate()+1)}
  document.getElementById("yo-dias").innerHTML=w.join("");document.getElementById("voz-on").value=String(E.voz??1)}
 
-arrancar();
+porLink().then(arrancar);
 </script>
 </body>
 </html>
