@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="es" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f1915">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rostro Joven">
+<meta name="robots" content="noindex">
+<title>Rostro Joven · El Método Definitivo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--noche:#1f1915;--tinta:#2b231e;--marfil:#f8f2ea;--crema:#efe4d6;--rosa:#e9cfc2;--rosa2:#d9ad9c;--terra:#b5735d;--champ:#c9a66b;--champ2:#e7cf9c;--gris:#8b7e74;--ok:#7c9a72}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--marfil);color:var(--tinta);font:16px/1.5 'Jost',system-ui,sans-serif}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.1;margin:0 0 6px}
+h1{font-size:34px}h2{font-size:28px}h3{font-size:22px}
+.wrap{max-width:480px;margin:0 auto;padding:0 18px 110px;min-height:100vh}
+.eti{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--terra);font-weight:500;margin-bottom:6px}
+.sub{color:var(--gris);font-size:15px}
+.btn{display:block;width:100%;border:0;border-radius:999px;padding:16px 20px;font:500 16px 'Jost';letter-spacing:.02em;color:#fff;background:linear-gradient(100deg,#2b231e,#4a3a30);box-shadow:0 8px 24px rgba(43,35,30,.25);cursor:pointer;text-align:center;text-decoration:none}
+.btn.oro{background:linear-gradient(100deg,#b8925a,#dcbf86 55%,#b8925a);color:#2b231e}
+.btn.claro{background:#fff;color:var(--tinta);box-shadow:0 2px 10px rgba(43,35,30,.08);border:1px solid var(--crema)}
+.btn:active{transform:scale(.985)}
+.card{background:#fff;border-radius:22px;padding:20px;box-shadow:0 6px 24px rgba(60,40,30,.07);margin:14px 0;border:1px solid rgba(201,166,107,.18)}
+input,select{width:100%;padding:15px 16px;border-radius:14px;border:1px solid var(--crema);font:16px 'Jost';background:#fff;color:var(--tinta);margin:8px 0}
+.hero{background:radial-gradient(120% 90% at 80% 0%,#4a3a30 0%,#1f1915 70%);color:var(--marfil);margin:0 -18px;padding:calc(env(safe-area-inset-top) + 22px) 22px 28px;border-radius:0 0 30px 30px;position:relative;overflow:hidden}
+.hero .eti{color:var(--champ2)}.hero .sub{color:#cdbfb2}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(231,207,156,.28),transparent 65%)}
+.marca{font-family:'Cormorant Garamond';font-size:15px;letter-spacing:.32em;text-transform:uppercase;color:var(--champ2)}
+.marca b{font-weight:600}
+.anillo{position:relative;width:92px;height:92px;flex:none}.anillo svg{transform:rotate(-90deg)}
+.anillo span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 22px 'Cormorant Garamond';color:var(--champ2)}.anillo small{font:400 10px 'Jost';letter-spacing:.12em;color:#cdbfb2}
+.fila{display:flex;gap:14px;align-items:center}
+.ses{display:flex;gap:14px;align-items:center;cursor:pointer}
+.ses .ic{flex:none;width:64px;height:64px;border-radius:18px;background:linear-gradient(150deg,var(--rosa),var(--crema));display:flex;align-items:center;justify-content:center}
+.ses .ic svg{width:46px;height:46px}
+.ses .t{flex:1}.ses .t b{display:block;font:600 20px 'Cormorant Garamond'}.ses .t small{color:var(--gris)}
+.chk{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--champ);flex:none;display:flex;align-items:center;justify-content:center;color:#fff}
+.chk.si{background:var(--champ)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.tile{background:#fff;border-radius:20px;padding:16px;min-height:118px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;border:1px solid rgba(201,166,107,.22);box-shadow:0 4px 16px rgba(60,40,30,.06)}
+.tile b{font:600 19px 'Cormorant Garamond'}.tile small{color:var(--gris);font-size:13px;line-height:1.3}
+.tile .i{width:34px;height:34px;color:var(--terra)}
+.tile.osc{background:linear-gradient(150deg,#2b231e,#4a3a30);color:var(--marfil)}.tile.osc small{color:#cdbfb2}.tile.osc .i{color:var(--champ2)}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(248,242,234,.94);backdrop-filter:blur(14px);border-top:1px solid var(--crema);display:flex;justify-content:space-around;padding:8px 0 calc(8px + env(safe-area-inset-bottom));z-index:5}
+nav a{display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--gris);text-decoration:none;gap:2px;cursor:pointer;letter-spacing:.04em}
+nav a.on{color:var(--tinta)}nav svg{width:24px;height:24px}
+.etapa{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--crema)}
+.etapa .n{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--champ);display:flex;align-items:center;justify-content:center;font:600 18px 'Cormorant Garamond';color:var(--terra)}
+.etapa.on .n{background:var(--champ);color:#fff}
+.semanas{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.semanas i{font-style:normal;width:30px;height:30px;border-radius:9px;background:var(--crema);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--gris)}
+.semanas i.h{background:var(--champ);color:#fff}.semanas i.a{outline:2px solid var(--tinta);color:var(--tinta)}
+/* reproductor */
+#rep{position:fixed;inset:0;background:var(--noche);color:var(--marfil);z-index:10;display:none;flex-direction:column}
+#rep.on{display:flex}
+#rep .top{display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 12px) 18px 8px}
+#rep .top button{background:none;border:0;color:#cdbfb2;font:14px 'Jost';cursor:pointer}
+#rep .barra{height:3px;background:#3a2f28;margin:0 18px;border-radius:3px}#rep .barra i{display:block;height:100%;background:var(--champ2);border-radius:3px;transition:width .3s}
+#rep .esc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 22px;text-align:center;max-width:480px;margin:0 auto;width:100%}
+#rep .cara{width:min(62vw,250px);height:auto}
+#rep h2{color:#fff;margin-top:10px}#rep .ins{color:#d9cdc1;font-size:16px;max-width:360px;min-height:72px}
+#rep .reloj{font:600 52px 'Cormorant Garamond';color:var(--champ2);margin:4px 0}
+#rep .ctrl{display:flex;gap:16px;justify-content:center;align-items:center;padding:12px 18px calc(18px + env(safe-area-inset-bottom))}
+#rep .ctrl button{width:56px;height:56px;border-radius:50%;border:1px solid #5a4a3f;background:none;color:#fff;font-size:18px;cursor:pointer}
+#rep .ctrl .pp{width:76px;height:76px;background:linear-gradient(140deg,#b8925a,#e7cf9c);color:#2b231e;border:0;font-size:24px}
+#rep .modo{background:rgba(231,207,156,.14);border:1px solid rgba(231,207,156,.4);color:var(--champ2);border-radius:999px;padding:9px 16px;font:500 14px 'Jost';cursor:pointer;margin-top:6px}
+.espejo{position:relative;width:min(78vw,320px);aspect-ratio:3/4;border-radius:28px;overflow:hidden;background:#000;display:none}
+.espejo.on{display:block}.espejo video,.espejo canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.espejo .medidor{position:absolute;left:12px;right:12px;bottom:12px;height:8px;background:rgba(255,255,255,.2);border-radius:8px}
+.espejo .medidor i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rosa2),var(--champ2));border-radius:8px;transition:width .15s}
+.espejo .aviso{position:absolute;top:10px;left:10px;right:10px;font-size:13px;background:rgba(31,25,21,.7);border-radius:12px;padding:7px 10px}
+.fin{display:none;text-align:center}.fin.on{display:block}
+/* fotos */
+.oval{position:relative;width:100%;aspect-ratio:3/4;border-radius:24px;overflow:hidden;background:#000}
+.oval video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.oval:after{content:"";position:absolute;left:18%;right:18%;top:12%;bottom:16%;border:2px dashed rgba(231,207,156,.9);border-radius:50%}
+.comp{position:relative;width:100%;aspect-ratio:3/4;border-radius:24px;overflow:hidden;background:var(--crema);touch-action:none}
+.comp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.comp .der{clip-path:inset(0 0 0 50%)}.comp .lin{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.4)}
+.comp .lin:after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;color:var(--tinta)}
+.comp .r{position:absolute;bottom:10px;font-size:12px;background:rgba(31,25,21,.65);color:#fff;padding:4px 10px;border-radius:999px}
+.mini{display:flex;gap:8px;overflow-x:auto;padding:6px 0}.mini div{flex:none;width:74px;text-align:center;font-size:11px;color:var(--gris)}
+.mini img,.mini span{width:74px;height:96px;border-radius:12px;object-fit:cover;display:flex;align-items:center;justify-content:center;background:var(--crema);margin-bottom:3px}
+.op{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--crema);border-radius:14px;padding:13px 15px;margin:7px 0;font:15px 'Jost';color:var(--tinta);cursor:pointer}
+.op.si{border-color:var(--champ);background:#fbf5ea}
+.pill{display:inline-block;font-size:12px;padding:4px 10px;border-radius:999px;background:var(--crema);color:var(--terra);margin:2px 4px 2px 0}
+.pant{display:none}.pant.on{display:block;animation:ap .35s ease}
+@keyframes ap{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.nota{font-size:13px;color:var(--gris)}
+.zona-l{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--crema);cursor:pointer}
+.zona-l b{font:600 20px 'Cormorant Garamond'}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:.3s;z-index:20;pointer-events:none}
+#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ACCESO -->
+<section class="pant" id="p-login">
+  <div class="hero" style="padding-bottom:40px">
+    <div class="marca">Rostro <b>Joven</b></div>
+    <h1 style="margin-top:46px;color:#fff">El Método Definitivo del Rostro Joven</h1>
+    <p class="sub">Desinflama desde el primer día. Rejuvenece con tus manos, semana a semana.</p>
+  </div>
+  <div class="card" style="margin-top:-18px;position:relative">
+    <h3>Entra a tu método</h3>
+    <p class="sub">Escribe el mail con el que hiciste tu compra.</p>
+    <input id="mail" type="email" inputmode="email" autocomplete="email" placeholder="tu@mail.com">
+    <button class="btn oro" onclick="entrar()">Entrar</button>
+    <p class="nota" id="login-msg" style="margin-top:10px"></p>
+  </div>
+  <p class="nota" style="text-align:center">¿No entra? Escríbenos a soporteibooks@gmail.com con tu número de orden.</p>
+</section>
+
+<!-- BIENVENIDA -->
+<section class="pant" id="p-bienv">
+  <div style="padding-top:calc(env(safe-area-inset-top) + 30px)">
+    <div class="eti">Bienvenida</div>
+    <h1>Empecemos por ti</h1>
+    <p class="sub">Tres preguntas para armar tu método. Menos de un minuto.</p>
+    <div class="card">
+      <h3>¿Cómo te llamamos?</h3>
+      <input id="nom" placeholder="Tu nombre">
+      <h3 style="margin-top:14px">¿Qué te gustaría ver distinto en el espejo?</h3>
+      <p class="nota">Elige todo lo que quieras.</p>
+      <div id="metas"></div>
+      <h3 style="margin-top:14px">¿En qué momento lo vas a hacer?</h3>
+      <div id="momento"></div>
+      <button class="btn oro" style="margin-top:12px" onclick="empezar()">Crear mi método</button>
+    </div>
+  </div>
+</section>
+
+<!-- HOY -->
+<section class="pant" id="p-hoy">
+  <div class="hero">
+    <div class="fila" style="justify-content:space-between">
+      <div><div class="marca">Rostro <b>Joven</b></div>
+        <div class="eti" style="margin-top:22px" id="hoy-etapa"></div>
+        <h1 style="color:#fff" id="hoy-saludo"></h1>
+        <p class="sub" id="hoy-dia"></p></div>
+      <div class="anillo"><svg width="92" height="92"><circle cx="46" cy="46" r="40" stroke="#3a2f28" stroke-width="6" fill="none"/><circle id="anillo-c" cx="46" cy="46" r="40" stroke="#e7cf9c" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="251" stroke-dashoffset="251"/></svg><span id="anillo-t">0%<small>MÉTODO</small></span></div>
+    </div>
+  </div>
+  <div class="eti" style="margin-top:22px">Tu sesión de hoy</div>
+  <div id="hoy-ses"></div>
+  <div class="grid">
+    <div class="tile osc" onclick="abrirSes('sos')"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><div><b>SOS 3 minutos</b><small>Me desperté hinchada · tengo un evento</small></div></div>
+    <div class="tile" onclick="ir('fotos')"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg><div><b>Mi antes y después</b><small id="hoy-foto">Tu foto de hoy</small></div></div>
+    <div class="tile" onclick="ir('detective')"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg><div><b>¿Por qué amanecí hinchada?</b><small>4 preguntas, 20 segundos</small></div></div>
+    <div class="tile" onclick="ir('zonas')"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3c4 0 7 3.4 7 8.2 0 4.8-3.2 9.8-7 9.8s-7-5-7-9.8C5 6.4 8 3 12 3z"/><path d="M9 10h.01M15 10h.01M9.5 15c1.5 1.2 3.5 1.2 5 0"/></svg><div><b>Por zona</b><small>Papada, ojeras, surco, frente…</small></div></div>
+  </div>
+  <div class="card" id="hoy-consejo"></div>
+</section>
+
+<!-- METODO -->
+<section class="pant" id="p-metodo">
+  <div style="padding-top:calc(env(safe-area-inset-top) + 26px)">
+    <div class="eti">Tu método · 12 semanas</div>
+    <h1>Tres etapas, un rostro</h1>
+    <p class="sub">Cada etapa prepara la siguiente. No hace falta hacerlo perfecto: hace falta volver.</p>
+  </div>
+  <div id="etapas" class="card"></div>
+  <div class="card">
+    <div class="eti">Lo que es real</div>
+    <h3>Qué cambia y cuándo</h3>
+    <p><b>Desde el día 1:</b> la sesión de la mañana mueve el líquido que se acumula al dormir. Muchas mujeres notan la cara menos hinchada al terminar.</p>
+    <p><b>Semanas 3 a 6:</b> los músculos de la cara empiezan a responder. Se siente más firme al tacto.</p>
+    <p><b>Semanas 8 a 20:</b> los cambios se ven en las fotos. En un estudio de la Universidad Northwestern (JAMA Dermatology, 2018), mujeres de 40 a 65 años que hicieron ejercicios faciales a diario 8 semanas, y después día por medio, tuvieron mejillas más llenas y se las vio más jóvenes en las fotos a las 20 semanas.</p>
+    <p class="nota">Por eso el método dura 12 semanas y después queda para siempre: tu rutina de mantenimiento.</p>
+  </div>
+</section>
+
+<!-- ZONAS -->
+<section class="pant" id="p-zonas">
+  <div style="padding-top:calc(env(safe-area-inset-top) + 26px)">
+    <div class="eti">Por zona</div><h1>Lo que quieres trabajar</h1>
+    <p class="sub">Rutinas cortas para sumar a tu día, cuando quieras.</p>
+  </div>
+  <div class="card" id="lista-zonas"></div>
+  <div class="eti" style="margin-top:20px">Todos los ejercicios, explicados</div>
+  <div class="card" id="lista-ej"></div>
+</section>
+
+<!-- FOTOS -->
+<section class="pant" id="p-fotos">
+  <div style="padding-top:calc(env(safe-area-inset-top) + 26px)">
+    <div class="eti">Mi antes y después</div><h1>Tu cara, día a día</h1>
+    <p class="sub">Misma luz, mismo lugar, misma distancia. Las fotos quedan solo en tu teléfono: no se suben a ningún lado.</p>
+  </div>
+  <div class="card">
+    <div class="comp" id="comp"><img id="c-a" alt=""><img id="c-b" class="der" alt=""><div class="lin" id="c-l"></div><span class="r" style="left:10px" id="c-ta">Día 1</span><span class="r" style="right:10px" id="c-tb">Hoy</span></div>
+    <p class="nota" id="c-msg" style="margin-top:8px">Desliza para comparar.</p>
+    <div class="mini" id="mini"></div>
+  </div>
+  <div class="card">
+    <h3>Sacar la foto de hoy</h3>
+    <p class="nota">Frente a una ventana, cara sin maquillaje, pelo atrás, mirada al frente. Encaja tu cara en el óvalo.</p>
+    <div class="oval" id="oval" style="display:none"><video id="v-foto" playsinline muted></video></div>
+    <button class="btn" id="b-cam" style="margin-top:10px" onclick="camFoto()">Abrir la cámara</button>
+    <label class="btn claro" style="margin-top:8px">Subir una foto<input type="file" accept="image/*" style="display:none" onchange="subirFoto(this)"></label>
+  </div>
+</section>
+
+<!-- DETECTIVE -->
+<section class="pant" id="p-detective">
+  <div style="padding-top:calc(env(safe-area-inset-top) + 26px)">
+    <div class="eti">Detective de la hinchazón</div><h1>¿Qué te hinchó hoy?</h1>
+    <p class="sub">Contesta pensando en anoche. Te decimos qué hacer hoy.</p>
+  </div>
+  <div class="card" id="det"></div>
+  <div class="card" id="det-r" style="display:none"></div>
+</section>
+
+<!-- PERFIL -->
+<section class="pant" id="p-yo">
+  <div style="padding-top:calc(env(safe-area-inset-top) + 26px)">
+    <div class="eti">Tu progreso</div><h1 id="yo-nom"></h1>
+  </div>
+  <div class="grid">
+    <div class="tile"><small>Sesiones hechas</small><b id="yo-ses" style="font-size:40px"></b></div>
+    <div class="tile"><small>Racha</small><b id="yo-racha" style="font-size:40px"></b></div>
+  </div>
+  <div class="card"><h3>Tu semana</h3><div class="semanas" id="yo-dias"></div></div>
+  <div class="card">
+    <h3>Ajustes</h3>
+    <label class="nota">Voz guía</label>
+    <select id="voz-on" onchange="guardarAj()"><option value="1">Con voz</option><option value="0">Sin voz</option></select>
+    <label class="nota">Recordarme (agrega la alarma en tu teléfono)</label>
+    <p class="nota">Tip: en tu iPhone o Android, abre este método desde el navegador, toca «Compartir» o el menú ⋮ y elige «Agregar a pantalla de inicio». Queda como una app.</p>
+    <button class="btn claro" onclick="if(confirm('¿Empezar el método de nuevo desde el día 1? Tus fotos se mantienen.')){E.inicio=hoyISO();E.hechas={};guardar();ir('hoy')}">Reiniciar el método</button>
+    <button class="btn claro" style="margin-top:8px" onclick="salir()">Cerrar sesión</button>
+  </div>
+</section>
+
+</div>
+
+<nav id="nav" style="display:none">
+  <a data-p="hoy" onclick="ir('hoy')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Hoy</a>
+  <a data-p="metodo" onclick="ir('metodo')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6M8 11h6"/></svg>Método</a>
+  <a data-p="zonas" onclick="ir('zonas')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3c4 0 7 3.4 7 8.2 0 4.8-3.2 9.8-7 9.8s-7-5-7-9.8C5 6.4 8 3 12 3z"/></svg>Zonas</a>
+  <a data-p="fotos" onclick="ir('fotos')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/></svg>Fotos</a>
+  <a data-p="yo" onclick="ir('yo')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Yo</a>
+</nav>
+
+<!-- REPRODUCTOR -->
+<div id="rep">
+  <div class="top"><button onclick="cerrarRep()">✕ Cerrar</button><span id="r-num" style="font-size:13px;color:#cdbfb2"></span><button onclick="toggleVoz()" id="r-voz">🔈</button></div>
+  <div class="barra"><i id="r-bar"></i></div>
+  <div class="esc" id="r-esc">
+    <div id="r-ilus"></div>
+    <div class="espejo" id="espejo"><video id="v-esp" playsinline muted></video><canvas id="cv"></canvas><div class="aviso" id="esp-aviso">Preparando tu espejo…</div><div class="medidor"><i id="esp-med"></i></div></div>
+    <div class="eti" style="color:var(--champ2);margin-top:12px" id="r-zona"></div>
+    <h2 id="r-tit"></h2>
+    <p class="ins" id="r-ins"></p>
+    <div class="reloj" id="r-reloj"></div>
+    <button class="modo" id="r-modo" onclick="toggleEspejo()">Hacerlo con el espejo guía</button>
+  </div>
+  <div class="fin" id="r-fin" style="padding:0 24px">
+    <svg viewBox="0 0 120 120" width="120"><circle cx="60" cy="60" r="54" fill="none" stroke="#e7cf9c" stroke-width="2"/><path d="M38 62l15 15 30-34" fill="none" stroke="#e7cf9c" stroke-width="4" stroke-linecap="round"/></svg>
+    <h1 style="color:#fff;margin-top:10px">Hecho</h1>
+    <p class="ins" id="r-fin-t"></p>
+    <button class="btn oro" onclick="cerrarRep()">Volver a mi día</button>
+  </div>
+  <div class="ctrl" id="r-ctrl"><button onclick="paso(-1)">⏮</button><button class="pp" id="r-pp" onclick="pausa()">❚❚</button><button onclick="paso(1)">⏭</button></div>
+</div>
+<div id="toast"></div>
+
+<script>
+/* ===================== CONTENIDO ===================== */
+// Zonas en una cara de 200x270 (ilustración propia en línea).
+const Z={frente:[[100,52,38,14]],entrecejo:[[100,80,12,9]],ojos:[[74,96,16,8],[126,96,16,8]],bajoojos:[[74,110,18,7],[126,110,18,7]],pomulos:[[64,124,17,14],[136,124,17,14]],surco:[[84,146,8,15],[116,146,8,15]],labios:[[100,164,22,9]],mandibula:[[66,176,14,16],[134,176,14,16]],papada:[[100,204,26,10]],cuello:[[100,232,26,18]],clavicula:[[68,258,24,7],[132,258,24,7]],sienes:[[48,96,8,14],[152,96,8,14]]};
+const EJ={
+ resp:{n:"Respiración que despierta",z:"cuello",t:40,i:"Una mano en la panza. Inhala por la nariz inflando la panza, suelta lento por la boca. Cinco veces, sin apuro.",fl:[]},
+ clav:{n:"Abrir las clavículas",z:"clavicula",t:45,i:"Dedos planos en el hueco sobre las clavículas. Presiona muy suave hacia abajo y suelta. Diez bombeos. Es la puerta de salida del líquido: siempre empezamos acá.",fl:[[60,250,80,262],[140,250,120,262]]},
+ cuello:{n:"Barrido del cuello",z:"cuello",t:50,i:"Mano plana detrás de la oreja. Desliza despacio hacia la clavícula, como quien acaricia. Ocho veces de cada lado. Presión de pluma.",fl:[[50,150,68,250],[150,150,132,250]]},
+ mand:{n:"Mandíbula hacia la oreja",z:"mandibula",t:50,i:"Índice y mayor en V, abrazando la mandíbula desde el mentón. Desliza hasta debajo de la oreja y baja por el cuello. Ocho veces.",fl:[[100,196,56,150],[100,196,144,150]]},
+ pomulo:{n:"Pómulos hacia la sien",z:"pomulos",t:50,i:"Dedos planos al costado de la nariz. Desliza por debajo del pómulo hasta la sien y baja frente a la oreja. Ocho veces. Este es el que más desinflama.",fl:[[86,132,50,100],[114,132,150,100]]},
+ bajoojos:{n:"Toque de pianista bajo los ojos",z:"bajoojos",t:45,i:"Con el dedo anular, golpecitos livianos desde el lagrimal hacia la sien, por el hueso. Seis pasadas. Más suave que suave.",fl:[[88,110,52,104],[112,110,148,104]]},
+ frente:{n:"Frente al centro y afuera",z:"frente",t:45,i:"Yemas en el centro de la frente. Desliza hacia las sienes, presiona dos segundos y baja frente a las orejas. Seis veces.",fl:[[100,52,52,84],[100,52,148,84]]},
+ cierre:{n:"Cierre",z:"cuello",t:25,i:"Tres barridos del cuello a la clavícula y una respiración larga. Mírate: esta es la cara que se despertó.",fl:[[50,160,68,250],[150,160,132,250]]},
+ calor:{n:"Manos tibias",z:"pomulos",t:25,i:"Frota las manos hasta que se calienten y apóyalas sobre la cara. Respira tres veces sintiendo el calor.",fl:[]},
+ sonrisa:{n:"Pómulos arriba",z:"pomulos",t:60,b:["mouthSmileLeft","mouthSmileRight"],u:.45,i:"Sonrisa grande con la boca cerrada. Apoya los dedos sobre los pómulos y llévalos suavemente hacia arriba. Sostén 10 segundos, suelta. Tres veces.",fl:[[64,138,64,110],[136,138,136,110]]},
+ pez:{n:"Cara de pez",z:"pomulos",t:60,b:["mouthPucker"],u:.5,i:"Chupa las mejillas hacia adentro y junta los labios hacia adelante. Intenta sonreír así. Sostén 10 segundos, suelta. Tres veces.",fl:[[52,124,70,124],[148,124,130,124]]},
+ vojos:{n:"La V de los ojos",z:"ojos",t:60,b:["eyeSquintLeft","eyeSquintRight"],u:.35,i:"Dedos en V: mayor en el inicio de la ceja, índice en el final. Mira al techo y entrecierra los ojos, como quien mira al sol. Sostén 10 segundos. Seis veces.",fl:[[74,84,74,96],[126,84,126,96]]},
+ lengua:{n:"Lengua al paladar",z:"papada",t:60,i:"Apoya toda la lengua contra el paladar y presiona hacia arriba. Vas a sentir trabajar debajo del mentón. Sostén 10 segundos, suelta. Cinco veces.",fl:[[100,214,100,196]]},
+ beso:{n:"Beso al techo",z:"cuello",t:60,b:["mouthPucker"],u:.45,i:"Lleva la cabeza un poco atrás, mira al techo y estira los labios en un beso largo. Siente el estiramiento del cuello. Sostén 10 segundos. Cinco veces.",fl:[[100,240,100,200]]},
+ mandfirme:{n:"Mandíbula firme",z:"mandibula",t:60,b:["jawForward"],u:.25,i:"Lleva la mandíbula un poco hacia adelante y sube el labio de abajo, como si empujaras algo con él. Sostén 10 segundos. Cinco veces.",fl:[[66,190,74,170],[134,190,126,170]]},
+ globo:{n:"El globo que pasa",z:"surco",t:60,b:["cheekPuff"],u:.35,i:"Llena la boca de aire. Pásalo de una mejilla a la otra, después arriba del labio y abajo. Cuatro vueltas lentas. Trabaja el surco sin arrugar.",fl:[[84,150,116,150],[116,156,84,156]]},
+ planchar:{n:"Planchar la frente",z:"frente",t:60,b:["browInnerUp"],u:.35,i:"Palmas planas sobre la frente, tirando suave hacia arriba. Intenta subir las cejas contra tus manos sin dejar que la piel se arrugue. Sostén 8 segundos. Seis veces.",fl:[[100,70,100,40]]},
+ entrecejo:{n:"Soltar el entrecejo",z:"entrecejo",t:45,i:"Pellizcos suaves a lo largo de las cejas, de adentro hacia afuera. Tres pasadas. Después alisa el entrecejo con dos dedos hacia arriba.",fl:[[92,84,70,86],[108,84,130,86]]},
+ olabios:{n:"La O que rejuvenece",z:"labios",t:60,b:["mouthFunnel"],u:.35,i:"Forma una O alargada con la boca, labio de arriba sobre los dientes. Sonríe hacia arriba manteniendo la O. Sostén 10 segundos. Seis veces.",fl:[[100,174,100,156]]},
+ sienes:{n:"Círculos en las sienes",z:"sienes",t:35,i:"Círculos lentos en las sienes con tres dedos, hacia atrás. Afloja la mandíbula. Respira.",fl:[]},
+};
+const SES={
+ despertar:{n:"Despertar",s:"Desinflamar · 6 minutos",tipo:"drenaje",e:["resp","clav","cuello","mand","pomulo","bajoojos","frente","cierre"]},
+ ojos:{n:"Mirada y pómulos",s:"Yoga facial · 8 minutos",tipo:"yoga",e:["calor","sonrisa","pez","vojos","bajoojos","sienes"]},
+ mandibula:{n:"Mandíbula y cuello",s:"Yoga facial · 8 minutos",tipo:"yoga",e:["calor","lengua","beso","mandfirme","globo","cuello"]},
+ frente:{n:"Frente y boca",s:"Yoga facial · 8 minutos",tipo:"yoga",e:["calor","planchar","entrecejo","olabios","globo","sienes"]},
+ esculpir:{n:"Esculpir completo",s:"Yoga facial · 18 minutos",tipo:"yoga",e:["calor","sonrisa","pez","vojos","lengua","beso","mandfirme","planchar","entrecejo","olabios","globo","sienes"]},
+ sos:{n:"SOS 3 minutos",s:"Para la mañana difícil",tipo:"drenaje",e:["clav","mand","pomulo","bajoojos"],corto:.6},
+ noche:{n:"Soltar la noche",s:"Relajar · 4 minutos",tipo:"drenaje",e:["calor","entrecejo","sienes","cuello","resp"]},
+};
+const ZONAS=[["Papada y cuello",["lengua","beso","mandfirme","cuello"]],["Ojeras y bolsas",["clav","bajoojos","vojos"]],["Pómulos caídos",["sonrisa","pez","pomulo"]],["Surco y boca",["globo","olabios"]],["Frente y entrecejo",["planchar","entrecejo","frente"]],["Mandíbula definida",["mand","mandfirme"]]];
+const ETAPAS=[
+ {n:"Desinflamar",sem:[1,2],d:"Tu cara aprende a soltar el líquido de la noche. Despertar cada mañana y una sesión corta de yoga facial."},
+ {n:"Rejuvenecer",sem:[3,8],d:"Los músculos de la cara despiertan. Despertar cada mañana y una sesión de yoga facial por día, rotando zonas."},
+ {n:"Esculpir",sem:[9,12],d:"Consolidas. Despertar cada mañana y Esculpir completo día por medio. Después, tu rutina para siempre."},
+];
+const ROT=["ojos","mandibula","frente"];
+
+/* ===================== ESTADO ===================== */
+const K="rj-estado";let E=JSON.parse(localStorage.getItem(K)||"{}");
+function guardar(){localStorage.setItem(K,JSON.stringify(E))}
+function hoyISO(d=new Date()){return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)}
+function diaN(){if(!E.inicio)return 1;return Math.floor((new Date(hoyISO())-new Date(E.inicio))/864e5)+1}
+function semana(){return Math.min(12,Math.ceil(diaN()/7))}
+function etapa(){const s=semana();return s<=2?0:s<=8?1:2}
+function sesHoy(){const d=diaN(),et=etapa(),l=["despertar"];
+ if(et===0)l.push(d%2?"ojos":"mandibula");
+ else if(et===1)l.push(ROT[(d-1)%3]);
+ else if(d%2)l.push("esculpir");
+ return l}
+function toast(t){const e=document.getElementById("toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),2200)}
+
+/* ===================== ACCESO ===================== */
+async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+async function entrar(){const m=document.getElementById("mail").value.trim().toLowerCase(),msg=document.getElementById("login-msg");
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){msg.textContent="Revisa el mail: parece que falta algo.";return}
+ msg.textContent="Buscando tu compra…";
+ try{const d=await (await fetch("datos.json?"+Date.now())).json();const h=await sha(d.sal+m);
+  if(d.a.includes(h)){E.mail=m;E.ok=h;guardar();arrancar()}
+  else msg.innerHTML="No encontramos ese mail entre las compras. Si compraste hace minutos, espera un ratito y vuelve a intentar, o escríbenos a soporteibooks@gmail.com."}
+ catch(e){msg.textContent="No pudimos conectarnos. Revisa tu internet y vuelve a intentar."}}
+function salir(){delete E.ok;guardar();location.reload()}
+
+/* ===================== NAVEGACIÓN ===================== */
+function ir(p){document.querySelectorAll(".pant").forEach(s=>s.classList.toggle("on",s.id==="p-"+p));
+ document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.p===p));
+ document.getElementById("nav").style.display=["login","bienv"].includes(p)?"none":"flex";
+ if(p!=="fotos")pararCam("v-foto");
+ ({hoy:pintarHoy,metodo:pintarMetodo,zonas:pintarZonas,fotos:pintarFotos,detective:pintarDet,yo:pintarYo}[p]||(()=>{}))();
+ scrollTo(0,0);if(location.hash!=="#"+p)history.replaceState(null,"","#"+p)}
+function arrancar(){if(!E.ok)return ir("login");if(!E.nombre)return pintarBienv();
+ const h=location.hash.slice(1);ir(["metodo","zonas","fotos","detective","yo"].includes(h)?h:"hoy")}
+
+/* ===================== BIENVENIDA ===================== */
+const METAS=["Amanecer menos hinchada","Papada y cuello","Ojeras y bolsas","Pómulos más arriba","Surco y boca","Frente y entrecejo","Verme menos cansada"];
+function ops(id,arr,multi,key){const c=document.getElementById(id);c.innerHTML="";arr.forEach(t=>{const b=document.createElement("button");b.className="op";b.textContent=t;
+ b.onclick=()=>{if(!multi)c.querySelectorAll(".op").forEach(x=>x.classList.remove("si"));b.classList.toggle("si")};c.appendChild(b)})}
+function pintarBienv(){ir("bienv");ops("metas",METAS,true);ops("momento",["Al despertar","Mientras se hace el café","A la noche"],false)}
+function empezar(){const n=document.getElementById("nom").value.trim();if(!n)return toast("Escribe tu nombre");
+ E.nombre=n;E.metas=[...document.querySelectorAll("#metas .si")].map(b=>b.textContent);
+ E.momento=(document.querySelector("#momento .si")||{}).textContent||"Al despertar";E.inicio=E.inicio||hoyISO();E.hechas=E.hechas||{};E.voz=E.voz??1;guardar();ir("hoy")}
+
+/* ===================== ILUSTRACIÓN ===================== */
+function cara(zona,flechas,tam){const zs=(Z[zona]||[]).map(([x,y,rx,ry])=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#g)" class="pulso"/>`).join("");
+ const fl=(flechas||[]).map(([a,b,c,d])=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#e7cf9c" stroke-width="2.4" stroke-linecap="round" marker-end="url(#m)" stroke-dasharray="4 5"><animate attributeName="stroke-dashoffset" from="18" to="0" dur="1s" repeatCount="indefinite"/></line>`).join("");
+ return `<svg class="cara" viewBox="0 0 200 275" width="${tam||250}"><defs><radialGradient id="g"><stop offset="0" stop-color="#e9cfc2" stop-opacity=".95"/><stop offset="1" stop-color="#d9ad9c" stop-opacity="0"/></radialGradient><marker id="m" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e7cf9c"/></marker><style>.pulso{animation:pl 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes pl{50%{opacity:.55;transform:scale(1.15)}}</style></defs>
+ <g fill="none" stroke="#c9a66b" stroke-width="1.4" stroke-linecap="round" opacity=".9">
+ <path d="M100 18c-38 0-60 30-60 74 0 30 6 56 20 78 12 19 26 32 40 32s28-13 40-32c14-22 20-48 20-78 0-44-22-74-60-74z"/>
+ <path d="M42 84c-6-2-11 4-9 14 2 12 7 20 13 20M158 84c6-2 11 4 9 14-2 12-7 20-13 20"/>
+ <path d="M60 86c8-6 20-7 30-3M140 86c-8-6-20-7-30-3"/>
+ <path d="M64 98c6-5 14-5 20 0-6 4-14 4-20 0zM116 98c6-5 14-5 20 0-6 4-14 4-20 0z"/>
+ <path d="M100 100v30c0 6-4 8-9 9M100 139c3 1 7 1 9 0"/>
+ <path d="M84 163c6-4 11-5 16-3 5-2 10-1 16 3-5 7-10 9-16 9s-11-2-16-9zM84 163h32"/>
+ <path d="M76 196c2 18 2 34-4 52M124 196c-2 18-2 34 4 52"/>
+ <path d="M30 262c18-6 34-4 46-10M170 262c-18-6-34-4-46-10"/></g>${zs}${fl}</svg>`}
+function icono(s){const e=EJ[SES[s].e[1]||SES[s].e[0]];return cara(e.z,[],46)}
+
+/* ===================== HOY ===================== */
+function pintarHoy(){const d=diaN(),et=etapa(),hh=new Date().getHours();
+ document.getElementById("hoy-saludo").textContent=(hh<12?"Buen día, ":hh<20?"Buenas tardes, ":"Buenas noches, ")+E.nombre;
+ document.getElementById("hoy-etapa").textContent=`Etapa ${et+1} · ${ETAPAS[et].n}`;
+ document.getElementById("hoy-dia").textContent=d>84?`Día ${d} · Mantenimiento para siempre`:`Día ${d} de 84 · Semana ${semana()}`;
+ const p=Math.min(100,Math.round(Object.keys(E.hechas||{}).length/84*100));
+ document.getElementById("anillo-c").style.strokeDashoffset=251-251*p/100;document.getElementById("anillo-t").innerHTML=p+"%<small>MÉTODO</small>";
+ const hz=E.hechas[hoyISO()]||[];
+ document.getElementById("hoy-ses").innerHTML=sesHoy().map(s=>`<div class="card ses" onclick="abrirSes('${s}')"><div class="ic">${icono(s)}</div><div class="t"><b>${SES[s].n}</b><small>${SES[s].s}</small></div><div class="chk ${hz.includes(s)?"si":""}">${hz.includes(s)?"✓":""}</div></div>`).join("")+
+ (et===2&&d%2===0?`<p class="nota">Hoy es día de descanso de Esculpir: tu cara también se fortalece descansando.</p>`:"");
+ const f=fotos(),hito=[1,7,14,21,30,45,60,84].find(x=>x>=d);
+ document.getElementById("hoy-foto").textContent=f.some(x=>x.d===hoyISO())?"Foto de hoy guardada ✓":(hito===d?"¡Hoy toca foto!":`Próxima foto: día ${hito||d}`);
+ const C=["Duerme boca arriba con la cabeza un poco más alta: amaneces menos hinchada.","Un vaso de agua al despertar, antes del café. La linfa se mueve mejor hidratada.","La sal de la cena se ve en la cara de la mañana. Esta noche, menos.","Presión de pluma en el drenaje: si sientes tu pulso, estás apretando de más.","En el yoga facial, la frente quieta. Si se arruga, mírate en el espejo y suelta.","Hazlo siempre a la misma hora: el hábito vale más que la sesión perfecta.","Si un día no puedes, haz el SOS de 3 minutos. Volver es lo que cambia la cara."];
+ document.getElementById("hoy-consejo").innerHTML=`<div class="eti">Consejo del día</div><p style="margin:0">${C[(d-1)%C.length]}</p>`}
+
+/* ===================== MÉTODO ===================== */
+function pintarMetodo(){const s=semana();document.getElementById("etapas").innerHTML=ETAPAS.map((e,i)=>{let w="";for(let k=e.sem[0];k<=e.sem[1];k++)w+=`<i class="${k<s?"h":k===s?"a":""}">${k}</i>`;
+ return `<div class="etapa ${etapa()===i?"on":""}"><div class="n">${i+1}</div><div><h3>${e.n}</h3><p class="nota" style="margin:2px 0">Semanas ${e.sem[0]} a ${e.sem[1]}</p><p style="margin:4px 0">${e.d}</p><div class="semanas">${w}</div></div></div>`}).join("")}
+
+/* ===================== ZONAS ===================== */
+function pintarZonas(){document.getElementById("lista-zonas").innerHTML=ZONAS.map(([n,l],i)=>`<div class="zona-l" onclick="abrirZona(${i})"><div><b>${n}</b><br><small class="nota">${l.length} ejercicios · ${Math.round(l.reduce((a,k)=>a+EJ[k].t,0)/60)} min</small></div><span>›</span></div>`).join("");
+ document.getElementById("lista-ej").innerHTML=Object.entries(EJ).filter(([k])=>!["cierre","calor","resp"].includes(k)).map(([k,e])=>`<div class="zona-l" onclick="abrirEj('${k}')"><div><b>${e.n}</b><br><small class="nota">${e.b?"Con espejo guía · ":""}${e.t} s</small></div><span>›</span></div>`).join("")}
+function abrirZona(i){SES["zona"]={n:ZONAS[i][0],s:"Por zona",e:ZONAS[i][1]};abrirSes("zona")}
+function abrirEj(k){SES["uno"]={n:EJ[k].n,s:"Un ejercicio",e:[k]};abrirSes("uno")}
+
+/* ===================== REPRODUCTOR ===================== */
+let R={};
+function abrirSes(s){const S=SES[s];R={s,lista:S.e,i:0,t:0,pausa:false,f:S.corto||1};document.getElementById("rep").classList.add("on");
+ document.getElementById("r-fin").classList.remove("on");document.getElementById("r-esc").style.display="";document.getElementById("r-ctrl").style.display="";
+ document.getElementById("r-voz").textContent=E.voz?"🔈":"🔇";mostrarPaso();clearInterval(R.iv);R.iv=setInterval(tic,1000)}
+function dur(k){return Math.round(EJ[k].t*R.f)}
+function mostrarPaso(){const k=R.lista[R.i],e=EJ[k];R.t=dur(k);R.hold=0;
+ document.getElementById("r-num").textContent=`${R.i+1} / ${R.lista.length}`;
+ document.getElementById("r-bar").style.width=(R.i/R.lista.length*100)+"%";
+ document.getElementById("r-ilus").innerHTML=cara(e.z,e.fl);
+ document.getElementById("r-zona").textContent=e.z.replace("bajoojos","bajo los ojos").replace("clavicula","clavículas").replace("pomulos","pómulos");
+ document.getElementById("r-tit").textContent=e.n;document.getElementById("r-ins").textContent=e.i;
+ document.getElementById("r-modo").style.display=e.b?"":"none";
+ if(!e.b&&ESP.on)verEspejo(false);if(e.b&&ESP.pref)verEspejo(true);
+ pintarReloj();decir(e.n+". "+e.i)}
+function pintarReloj(){document.getElementById("r-reloj").textContent=`${Math.floor(R.t/60)}:${String(R.t%60).padStart(2,"0")}`}
+function tic(){if(R.pausa)return;const e=EJ[R.lista[R.i]];
+ if(ESP.on&&e.b){if(!ESP.bien)return; }
+ R.t--;pintarReloj();if(R.t===10&&dur(R.lista[R.i])>30)decir("Diez segundos más");if(R.t<=0)paso(1)}
+function paso(d){speechSynthesis.cancel();const n=R.i+d;if(n<0)return;if(n>=R.lista.length)return terminar();R.i=n;mostrarPaso()}
+function pausa(){R.pausa=!R.pausa;document.getElementById("r-pp").textContent=R.pausa?"▶":"❚❚";if(R.pausa)speechSynthesis.cancel()}
+function terminar(){clearInterval(R.iv);verEspejo(false);document.getElementById("r-bar").style.width="100%";
+ const h=hoyISO();E.hechas=E.hechas||{};E.hechas[h]=[...new Set([...(E.hechas[h]||[]),R.s])];guardar();
+ document.getElementById("r-esc").style.display="none";document.getElementById("r-ctrl").style.display="none";document.getElementById("r-fin").classList.add("on");
+ const T={despertar:"Mírate ahora en el espejo. Esa es la cara que vas a ver cada mañana.",sos:"Listo para salir. Bebe un vaso de agua y ve tranquila.",esculpir:"Sesión completa. Mañana descansa de Esculpir: el músculo se fortalece en el descanso."};
+ const t=T[R.s]||"Una sesión más. Así se construye un rostro joven: volviendo.";document.getElementById("r-fin-t").textContent=t;decir("Hecho. "+t)}
+function cerrarRep(){clearInterval(R.iv);speechSynthesis.cancel();verEspejo(false);document.getElementById("rep").classList.remove("on");pintarHoy()}
+function toggleVoz(){E.voz=E.voz?0:1;guardar();document.getElementById("r-voz").textContent=E.voz?"🔈":"🔇";if(!E.voz)speechSynthesis.cancel()}
+function guardarAj(){E.voz=+document.getElementById("voz-on").value;guardar()}
+let VOZ=null;function elegirVoz(){const v=speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang));VOZ=v.find(v=>/Paulina|Mónica|Monica|Google español|Helena|Sabina|Marisol/i.test(v.name))||v.find(v=>/female|mujer/i.test(v.name))||v[0]||null}
+speechSynthesis.onvoiceschanged=elegirVoz;elegirVoz();
+function decir(t){if(!E.voz||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="es-MX";if(VOZ)u.voice=VOZ;u.rate=.93;u.pitch=1.02;speechSynthesis.speak(u)}
+
+/* ===================== ESPEJO GUÍA (IA en el teléfono) ===================== */
+const ESP={on:false,pref:false,fl:null,bien:false};
+async function toggleEspejo(){ESP.pref=!ESP.on;await verEspejo(!ESP.on)}
+async function verEspejo(si){const box=document.getElementById("espejo"),il=document.getElementById("r-ilus"),b=document.getElementById("r-modo"),v=document.getElementById("v-esp");
+ if(!si){ESP.on=false;box.classList.remove("on");il.style.display="";b.textContent="Hacerlo con el espejo guía";pararCam("v-esp");return}
+ box.classList.add("on");il.style.display="none";b.textContent="Volver al dibujo";ESP.on=true;ESP.bien=false;
+ const av=document.getElementById("esp-aviso");av.textContent="Preparando tu espejo…";
+ try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:640,height:480},audio:false});v.srcObject=st;await v.play();
+  if(!ESP.fl){av.textContent="Cargando la guía inteligente (solo la primera vez)…";
+   const V=await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs");
+   const fs=await V.FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
+   ESP.fl=await V.FaceLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",delegate:"GPU"},runningMode:"VIDEO",numFaces:1,outputFaceBlendshapes:true})}
+  av.textContent="Encaja tu cara y haz el movimiento.";bucle()}
+ catch(e){av.textContent="No pudimos abrir la cámara. Revisa el permiso en tu navegador. Mientras, sigue con el dibujo.";ESP.on=false;setTimeout(()=>verEspejo(false),3500)}}
+const PT={pomulos:[50,280,117,346],ojos:[33,133,263,362],bajoojos:[230,450],labios:[0,17,61,291],mandibula:[172,397,136,365],cuello:[152,148,377],frente:[10,109,338],surco:[206,426,92,322],entrecejo:[9,107,336],papada:[152,175,199],sienes:[21,251],clavicula:[152]};
+function bucle(){if(!ESP.on)return;const v=document.getElementById("v-esp"),cv=document.getElementById("cv"),c=cv.getContext("2d");
+ if(v.readyState>=2&&ESP.fl){cv.width=v.videoWidth;cv.height=v.videoHeight;const r=ESP.fl.detectForVideo(v,performance.now());c.clearRect(0,0,cv.width,cv.height);
+  const e=EJ[R.lista[R.i]],av=document.getElementById("esp-aviso"),med=document.getElementById("esp-med");
+  if(r.faceLandmarks&&r.faceLandmarks[0]){const L=r.faceLandmarks[0];
+   c.fillStyle="rgba(231,207,156,.55)";for(let i=0;i<L.length;i+=7){c.beginPath();c.arc(L[i].x*cv.width,L[i].y*cv.height,1.3,0,7);c.fill()}
+   (PT[e.z]||[]).forEach(i=>{const p=L[i];const g=c.createRadialGradient(p.x*cv.width,p.y*cv.height,0,p.x*cv.width,p.y*cv.height,cv.width*.08);g.addColorStop(0,"rgba(233,207,194,.85)");g.addColorStop(1,"rgba(233,207,194,0)");c.fillStyle=g;c.beginPath();c.arc(p.x*cv.width,p.y*cv.height,cv.width*.08,0,7);c.fill()});
+   if(e.b&&r.faceBlendshapes&&r.faceBlendshapes[0]){const m={};r.faceBlendshapes[0].categories.forEach(k=>m[k.categoryName]=k.score);
+    const val=e.b.reduce((a,k)=>a+(m[k]||0),0)/e.b.length,pct=Math.min(1,val/e.u);med.style.width=(pct*100)+"%";
+    const antes=ESP.bien;ESP.bien=pct>=1;av.textContent=ESP.bien?"¡Así! Sostén. El reloj corre mientras lo haces bien.":"Un poco más… el reloj espera a que llegues.";
+    if(ESP.bien&&!antes&&navigator.vibrate)navigator.vibrate(30)}
+   else{ESP.bien=true;med.style.width="100%";av.textContent="Sigue el movimiento sobre las zonas iluminadas."}}
+  else{ESP.bien=false;med.style.width="0";av.textContent="Acerca la cara a la cámara, con luz de frente."}}
+ requestAnimationFrame(bucle)}
+function pararCam(id){const v=document.getElementById(id);if(v&&v.srcObject){v.srcObject.getTracks().forEach(t=>t.stop());v.srcObject=null}}
+
+/* ===================== FOTOS (solo en el teléfono) ===================== */
+function fotos(){return JSON.parse(localStorage.getItem("rj-fotos")||"[]")}
+function guardarFoto(url){const f=fotos().filter(x=>x.d!==hoyISO());f.push({d:hoyISO(),n:diaN(),u:url});f.sort((a,b)=>a.d<b.d?-1:1);
+ try{localStorage.setItem("rj-fotos",JSON.stringify(f))}catch(e){f.splice(1,1);localStorage.setItem("rj-fotos",JSON.stringify(f))}toast("Foto del día "+diaN()+" guardada");pintarFotos()}
+function achicar(src,espejo){return new Promise(ok=>{const im=new Image();im.onload=()=>{const W=600,H=800,cv=document.createElement("canvas");cv.width=W;cv.height=H;const c=cv.getContext("2d");
+ const s=Math.max(W/im.width,H/im.height),w=im.width*s,h=im.height*s;if(espejo){c.translate(W,0);c.scale(-1,1)}c.drawImage(im,(W-w)/2,(H-h)/2,w,h);ok(cv.toDataURL("image/jpeg",.78))};im.src=src})}
+async function camFoto(){const v=document.getElementById("v-foto"),o=document.getElementById("oval"),b=document.getElementById("b-cam");
+ if(v.srcObject){const cv=document.createElement("canvas");cv.width=v.videoWidth;cv.height=v.videoHeight;cv.getContext("2d").drawImage(v,0,0);guardarFoto(await achicar(cv.toDataURL(),true));pararCam("v-foto");o.style.display="none";b.textContent="Abrir la cámara";return}
+ try{v.srcObject=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:false});await v.play();o.style.display="block";b.textContent="📸 Sacar la foto"}catch(e){toast("No pudimos abrir la cámara: usa «Subir una foto»")}}
+function subirFoto(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=async()=>guardarFoto(await achicar(r.result,false));r.readAsDataURL(f)}
+function pintarFotos(){const f=fotos(),a=document.getElementById("c-a"),b=document.getElementById("c-b"),msg=document.getElementById("c-msg");
+ if(f.length){a.src=f[0].u;b.src=f[f.length-1].u;document.getElementById("c-ta").textContent="Día "+f[0].n;document.getElementById("c-tb").textContent="Día "+f[f.length-1].n;
+  msg.textContent=f.length<2?"Tu primera foto está guardada. Desde la próxima vas a poder comparar.":"Desliza para comparar."}
+ else{a.removeAttribute("src");b.removeAttribute("src");msg.textContent="Saca tu foto del día 1: dentro de unas semanas vas a agradecerla."}
+ const hitos=[1,7,14,21,30,45,60,84];document.getElementById("mini").innerHTML=hitos.map(h=>{const x=f.find(y=>y.n===h)||f.find(y=>Math.abs(y.n-h)<=2);return `<div>${x?`<img src="${x.u}">`:"<span>＋</span>"}Día ${h}</div>`}).join("")}
+(function(){const c=document.getElementById("comp");function mv(e){const r=c.getBoundingClientRect(),x=((e.touches?e.touches[0].clientX:e.clientX)-r.left)/r.width*100,p=Math.max(0,Math.min(100,x));
+ document.getElementById("c-b").style.clipPath=`inset(0 0 0 ${p}%)`;document.getElementById("c-l").style.left=p+"%"}
+ c.addEventListener("pointermove",e=>{if(e.buttons||e.pointerType==="touch")mv(e)});c.addEventListener("touchmove",mv,{passive:true});c.addEventListener("pointerdown",mv)})();
+
+/* ===================== DETECTIVE ===================== */
+const DET=[["¿Cuántas horas dormiste?",["Menos de 6","6 a 7","8 o más"],[2,1,0]],["¿Cómo fue la cena?",["Salada o con alcohol","Normal","Liviana"],[2,1,0]],["¿Cómo dormiste?",["Boca abajo o de costado","Boca arriba"],[1,0]],["¿Estás en los días antes de tu período o con calores?",["Sí","No / no aplica"],[1,0]]];
+let DR=[];
+function pintarDet(){DR=[];document.getElementById("det-r").style.display="none";const c=document.getElementById("det");c.innerHTML=DET.map((q,i)=>`<h3 style="margin-top:${i?16:0}px">${q[0]}</h3><div id="dq${i}">${q[1].map((o,j)=>`<button class="op" onclick="detOp(${i},${j})">${o}</button>`).join("")}</div>`).join("")}
+function detOp(i,j){DR[i]=DET[i][2][j];document.querySelectorAll(`#dq${i} .op`).forEach((b,k)=>b.classList.toggle("si",k===j));if(DR.filter(x=>x!==undefined).length===DET.length)detRes()}
+function detRes(){const p=DR.reduce((a,b)=>a+b,0),r=document.getElementById("det-r");const cul=[];if(DR[0]===2)cul.push("dormiste poco");if(DR[1]===2)cul.push("la sal o el alcohol de la cena");if(DR[2])cul.push("la postura al dormir");if(DR[3])cul.push("tus hormonas de estos días");
+ r.style.display="block";r.innerHTML=`<div class="eti">Tu resultado</div><h3>${p>=4?"Mañana de hinchazón alta":p>=2?"Algo de hinchazón":"Mañana liviana"}</h3><p>${cul.length?"Lo más probable: "+cul.join(", ")+".":"Tu noche fue amable con tu cara."}</p>
+ <p><b>Hoy:</b> ${p>=4?"haz Despertar completo y, si sales, también el SOS antes. Un vaso de agua ahora.":p>=2?"Despertar completo y agua antes del café.":"Despertar y sigue con tu yoga del día."}</p>${cul.includes("la postura al dormir")?'<p class="nota">Esta noche prueba boca arriba con la cabeza un poco más alta.</p>':""}
+ <button class="btn oro" onclick="abrirSes('${p>=4?"sos":"despertar"}')">${p>=4?"Empezar SOS ahora":"Empezar Despertar"}</button>`}
+
+/* ===================== YO ===================== */
+function pintarYo(){document.getElementById("yo-nom").textContent=E.nombre;const h=E.hechas||{};document.getElementById("yo-ses").textContent=Object.values(h).reduce((a,l)=>a+l.length,0);
+ let r=0,d=new Date();if(!h[hoyISO(d)])d.setDate(d.getDate()-1);while(h[hoyISO(d)]){r++;d.setDate(d.getDate()-1)}document.getElementById("yo-racha").textContent=r+(r===1?" día":" días");
+ const w=[],x=new Date();x.setDate(x.getDate()-6);for(let i=0;i<7;i++){const k=hoyISO(x);w.push(`<i class="${h[k]?"h":""} ${k===hoyISO()?"a":""}">${"DLMMJVS"[x.getDay()]}</i>`);x.setDate(x.getDate()+1)}
+ document.getElementById("yo-dias").innerHTML=w.join("");document.getElementById("voz-on").value=String(E.voz??1)}
+
+arrancar();
+</script>
+</body>
+</html>
