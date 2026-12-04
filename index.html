@@ -186,6 +186,21 @@ nav a.on{color:var(--tinta)}nav svg{width:24px;height:24px}
   <div class="card" id="lista-ej"></div>
 </section>
 
+<!-- EXTRAS -->
+<section class="pant" id="p-extras">
+  <div style="padding-top:calc(env(safe-area-inset-top) + 26px)">
+    <div class="eti">Extras</div><h1>Tus programas</h1>
+    <p class="sub">Tu regalo y los programas por zona que puedes sumar.</p>
+  </div>
+  <div class="card" id="lista-extras"></div>
+</section>
+<section class="pant" id="p-prod">
+  <div style="padding-top:calc(env(safe-area-inset-top) + 26px)">
+    <a class="eti" onclick="ir('extras')" style="cursor:pointer">‹ Extras</a><h1 id="prod-tit"></h1>
+  </div>
+  <div id="prod-cont"></div>
+</section>
+
 <!-- FOTOS -->
 <section class="pant" id="p-fotos">
   <div style="padding-top:calc(env(safe-area-inset-top) + 26px)">
@@ -243,6 +258,7 @@ nav a.on{color:var(--tinta)}nav svg{width:24px;height:24px}
   <a data-p="hoy" onclick="ir('hoy')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Hoy</a>
   <a data-p="metodo" onclick="ir('metodo')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6M8 11h6"/></svg>Método</a>
   <a data-p="zonas" onclick="ir('zonas')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3c4 0 7 3.4 7 8.2 0 4.8-3.2 9.8-7 9.8s-7-5-7-9.8C5 6.4 8 3 12 3z"/></svg>Zonas</a>
+  <a data-p="extras" onclick="ir('extras')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 9v12M3 13h18M12 9c-2-4-6-4-6-1.5S10 9 12 9zm0 0c2-4 6-4 6-1.5S14 9 12 9z"/></svg>Extras</a>
   <a data-p="fotos" onclick="ir('fotos')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/></svg>Fotos</a>
   <a data-p="yo" onclick="ir('yo')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Yo</a>
 </nav>
@@ -346,10 +362,10 @@ function ir(p){document.querySelectorAll(".pant").forEach(s=>s.classList.toggle(
  document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.p===p));
  document.getElementById("nav").style.display=["login","bienv"].includes(p)?"none":"flex";
  if(p!=="fotos")pararCam("v-foto");
- ({hoy:pintarHoy,metodo:pintarMetodo,zonas:pintarZonas,fotos:pintarFotos,detective:pintarDet,yo:pintarYo}[p]||(()=>{}))();
+ ({hoy:pintarHoy,metodo:pintarMetodo,zonas:pintarZonas,extras:pintarExtras,fotos:pintarFotos,detective:pintarDet,yo:pintarYo}[p]||(()=>{}))();
  scrollTo(0,0);if(location.hash!=="#"+p)history.replaceState(null,"","#"+p)}
 function arrancar(){if(!E.ok)return ir("login");if(!E.nombre)return pintarBienv();
- const h=location.hash.slice(1);ir(["metodo","zonas","fotos","detective","yo"].includes(h)?h:"hoy")}
+ const h=location.hash.slice(1);ir(["metodo","zonas","extras","fotos","detective","yo"].includes(h)?h:"hoy")}
 
 /* ===================== BIENVENIDA ===================== */
 const METAS=["Amanecer menos hinchada","Papada y cuello","Ojeras y bolsas","Pómulos más arriba","Surco y boca","Frente y entrecejo","Verme menos cansada"];
@@ -499,6 +515,159 @@ function pintarYo(){document.getElementById("yo-nom").textContent=E.nombre;const
  document.getElementById("yo-dias").innerHTML=w.join("");document.getElementById("voz-on").value=String(E.voz??1)}
 
 porLink().then(arrancar);
+</script>
+<script>
+/* ===================== EXTRAS (4/12/2026) =====================
+   Productos que se suman a la plataforma: fascia (regalo), frente (bump), surco y marioneta (upsell),
+   pómulos (downsell) y pestañas (postcompra). Se desbloquean por mail (datos.json x) o por link
+   #extra=<producto>.<llave> (datos.json xk). Precios y links de venta: los decide Mari (url vacía = "muy pronto"). */
+Object.assign(EJ,{
+ // ---- Fascia en 3 minutos
+ fa1:{n:"Despegar el cuero cabelludo",z:"frente",t:30,i:"Abre los dedos como garras sobre la cabeza. Sin deslizar sobre el pelo, mueve el cuero cabelludo en círculos pequeños, como si lo despegaras del hueso. Avanza de la frente hacia la nuca.",fl:[[100,40,100,20]]},
+ fa2:{n:"Pellizcos que sueltan",z:"pomulos",t:30,i:"Con pulgar e índice toma un poquito de piel del pómulo, sin apretar, y hazla rodar entre los dedos un segundo. Suelta y avanza hacia la oreja. Dos pasadas por lado.",fl:[[80,124,56,118],[120,124,144,118]]},
+ fa3:{n:"Nudillos que amasan",z:"mandibula",t:30,i:"Cierra las manos y apoya los nudillos debajo de los pómulos. Desliza despacio hacia las orejas, presionando como quien amasa. Seis pasadas.",fl:[[84,140,56,130],[116,140,144,130]]},
+ fa4:{n:"Soltar el masetero",z:"mandibula",t:30,i:"Aprieta los dientes un segundo para encontrar el músculo duro de la mandíbula. Afloja, deja la boca entreabierta y haz círculos lentos sobre él con dos dedos.",fl:[]},
+ fa5:{n:"Sienes que se abren",z:"sienes",t:30,i:"Palmas en las sienes. Presiona suave y lleva la piel hacia atrás y hacia arriba, sin deslizar. Sostén tres respiraciones lentas y suelta.",fl:[[48,100,40,84],[152,100,160,84]]},
+ fa6:{n:"Cuello que se estira",z:"cuello",t:30,i:"Inclina la oreja derecha hacia el hombro. Con la mano izquierda lleva suave la piel de la clavícula hacia abajo. Sostén diez segundos y cambia de lado.",fl:[[132,236,132,256]]},
+ // ---- Frente: 10 movimientos
+ fr2:{n:"Cejas contra los dedos",z:"frente",t:45,b:["browInnerUp"],u:.35,i:"Índices apoyados justo arriba de las cejas, presionando hacia abajo. Intenta subir las cejas contra esa resistencia. Sostén cinco segundos y suelta. Ocho veces.",fl:[[100,62,100,48]]},
+ fr3:{n:"Ojos grandes, frente quieta",z:"frente",t:45,i:"Mano plana sobre la frente para sentirla. Abre los ojos bien grandes sin que la frente se mueva: si se mueve, tu mano te avisa. Sostén cinco segundos. Diez veces.",fl:[]},
+ fr4:{n:"La tijera",z:"frente",t:50,i:"Índice y mayor abiertos en V sobre una línea de la frente. Separa los dedos estirando la piel con suavidad y, así, sube y baja las cejas tres veces. Recorre toda la frente.",fl:[[92,52,76,52],[108,52,124,52]]},
+ fr5:{n:"Zigzag de las palmas",z:"frente",t:30,i:"Palmas planas en la frente. Muévelas en direcciones opuestas, una sube y la otra baja, como borrando las líneas. Veinte veces, rápido y suave.",fl:[[80,60,80,40],[120,40,120,60]]},
+ fr6:{n:"Del entrecejo a las sienes",z:"entrecejo",t:45,i:"Pulgares en el entrecejo. Presiona y desliza despacio por arriba de las cejas hasta las sienes. Ocho pasadas.",fl:[[96,80,52,92],[104,80,148,92]]},
+ fr8:{n:"Rastrillo hacia atrás",z:"frente",t:40,i:"Dedos en garra en la línea del pelo. Lleva el cuero cabelludo hacia atrás con firmeza y sostén cinco segundos: la frente se estira desde arriba. Seis veces.",fl:[[100,38,100,18]]},
+ fr9:{n:"Pellizcos horizontales",z:"frente",t:40,i:"Pellizca suave a lo largo de cada línea de la frente, de un lado al otro, como si la cosieras. Tres pasadas.",fl:[[70,54,130,54]]},
+ fr10:{n:"Frente en reposo",z:"frente",t:40,i:"Cierra los ojos y nota si la frente está tensa. Suéltala, como si se derritiera hacia las cejas. Respira lento. Es el hábito que más líneas evita en el día.",fl:[]},
+ // ---- Surco y marioneta: 30 ejercicios (globo y olabios ya existen)
+ su3:{n:"Sonrisa contra los dedos",z:"surco",t:45,b:["mouthSmileLeft","mouthSmileRight"],u:.4,i:"Índices en las comisuras. Sonríe empujando hacia arriba mientras los dedos resisten suave hacia abajo. Sostén cinco segundos. Diez veces.",fl:[[84,164,76,150],[116,164,124,150]]},
+ su4:{n:"La lengua plancha el surco",z:"surco",t:45,i:"Boca cerrada. Pasa la lengua por dentro del surco, de la nariz a la comisura, empujando la mejilla hacia afuera. Diez pasadas por lado.",fl:[[86,138,84,160]]},
+ su5:{n:"Círculos de lengua",z:"labios",t:40,i:"Boca cerrada. Dibuja círculos lentos con la lengua por dentro de los labios. Diez hacia un lado y diez hacia el otro.",fl:[]},
+ su6:{n:"Aire en el labio de arriba",z:"surco",t:45,i:"Llena de aire solo el espacio entre el labio de arriba y los dientes. Sostén diez segundos. Seis veces.",fl:[]},
+ su7:{n:"Aire en el labio de abajo",z:"labios",t:45,i:"Ahora el aire va solo debajo del labio de abajo. Sostén diez segundos. Seis veces. Trabaja las líneas de marioneta.",fl:[]},
+ su8:{n:"Comisuras al cielo",z:"labios",t:45,i:"Sonríe solo con las comisuras, sin mostrar los dientes, llevándolas hacia arriba y hacia atrás. Sostén cinco segundos. Doce veces.",fl:[[88,168,80,158],[112,168,120,158]]},
+ su9:{n:"La pajita imaginaria",z:"surco",t:40,b:["mouthPucker"],u:.45,i:"Chupa por una pajita imaginaria con fuerza, mejillas hacia adentro. Sostén cinco segundos y suelta. Diez veces.",fl:[]},
+ su10:{n:"El caballo",z:"labios",t:20,i:"Haz vibrar los labios soltando aire, como un caballo. Quince segundos. Afloja toda la boca.",fl:[]},
+ su11:{n:"Vocales exageradas",z:"labios",t:45,i:"Di A, E, I, O, U en silencio, exagerando cada forma de la boca. Cinco vueltas lentas.",fl:[]},
+ su12:{n:"Rodillo de nudillo",z:"surco",t:45,i:"Nudillo del índice al costado de la nariz. Rueda despacio por el surco hasta la comisura y sigue hacia la oreja. Ocho pasadas por lado.",fl:[[86,140,84,160],[84,160,60,150]]},
+ su13:{n:"Pellizco del surco",z:"surco",t:40,i:"Pellizca suave a lo largo del surco, de arriba hacia abajo, haciendo rodar la piel entre los dedos. Tres pasadas por lado.",fl:[[86,140,86,160],[114,140,114,160]]},
+ su14:{n:"Abanico de la mejilla",z:"pomulos",t:45,i:"Dedos planos en la comisura. Desliza en abanico hacia el pómulo y la oreja. Diez pasadas por lado.",fl:[[88,166,60,124],[112,166,140,124]]},
+ su15:{n:"Labios adentro y sonrisa",z:"labios",t:45,i:"Mete los labios hacia adentro, sobre los dientes, y sonríe lo más amplio que puedas. Sostén diez segundos. Cinco veces.",fl:[]},
+ su16:{n:"El puchero que afirma",z:"labios",t:45,i:"Saca el labio de abajo hacia afuera y hacia arriba, como un puchero, hasta sentir firme el mentón. Sostén diez segundos. Cinco veces.",fl:[[100,186,100,172]]},
+ su17:{n:"Marioneta hacia arriba",z:"labios",t:45,i:"Dedos planos sobre las líneas que bajan de las comisuras. Desliza hacia arriba, hacia los pómulos, mientras sonríes suave. Diez pasadas.",fl:[[86,182,74,140],[114,182,126,140]]},
+ su18:{n:"Beso y sonrisa",z:"labios",t:40,i:"Alterna un beso apretado y una sonrisa amplia. Despacio, veinte veces.",fl:[]},
+ su19:{n:"Mejilla contra la mano",z:"pomulos",t:45,b:["cheekPuff"],u:.35,i:"Mano plana en una mejilla. Ínflala empujando la mano. Sostén cinco segundos. Seis veces por lado.",fl:[]},
+ su20:{n:"Sonrisa de Mona Lisa",z:"labios",t:45,i:"Labios cerrados. Sonríe apenas, hacia arriba y hacia afuera. Sostén diez segundos sin apretar. Seis veces.",fl:[]},
+ su21:{n:"Pómulo arriba con los dedos",z:"pomulos",t:45,i:"Dedos bajo el pómulo, empujando la piel hacia arriba. Sonríe y sostén diez segundos. Cinco veces.",fl:[[64,138,64,118],[136,138,136,118]]},
+ su22:{n:"Mandíbula que cuelga",z:"mandibula",t:25,i:"Abre la boca dejando caer la mandíbula, sin tensión. Muévela suave de lado a lado. Veinte segundos.",fl:[]},
+ su23:{n:"Silbido de lado",z:"labios",t:40,i:"Pon la boca como para silbar y lleva esa forma hacia la derecha y hacia la izquierda. Diez veces por lado.",fl:[[100,164,84,164],[100,164,116,164]]},
+ su24:{n:"Labio sobre labio",z:"labios",t:40,i:"Lleva el labio de abajo por encima del de arriba, apretando suave. Sostén cinco segundos. Diez veces.",fl:[]},
+ su25:{n:"Pinza de la comisura",z:"labios",t:40,i:"Con las manos limpias: pulgar por dentro de la boca e índice por fuera, en la comisura. Masajea en círculos pequeños. Diez por lado.",fl:[]},
+ su26:{n:"Golpecitos de lluvia",z:"surco",t:25,i:"Con las yemas, golpecitos rápidos y suaves por el surco y alrededor de la boca. Veinte segundos.",fl:[]},
+ su27:{n:"Lengua al mentón",z:"labios",t:40,i:"Saca la lengua e intenta tocar el mentón. Sostén cinco segundos. Ocho veces.",fl:[[100,180,100,200]]},
+ su28:{n:"Inflar y apretar",z:"pomulos",t:40,b:["cheekPuff"],u:.35,i:"Infla las dos mejillas y presiónalas con las palmas sin dejar escapar el aire. Sostén cinco segundos. Ocho veces.",fl:[]},
+ su29:{n:"Sonrisa en escalera",z:"surco",t:45,i:"Sonríe en tres escalones: apenas, media y amplia. Sostén tres segundos en cada uno. Seis veces.",fl:[]},
+ su30:{n:"Alisar la boca",z:"labios",t:40,i:"Dedos planos desde el centro del labio de arriba hacia las orejas, y desde el mentón hacia la mandíbula. Lento, como quien alisa una tela. Ocho pasadas.",fl:[[96,158,60,140],[104,190,140,178]]},
+ // ---- Pómulos: movimientos (sonrisa, pez, pomulo, olabios y bajoojos ya existen)
+ po4:{n:"Pómulos contra las palmas",z:"pomulos",t:45,b:["mouthSmileLeft","mouthSmileRight"],u:.4,i:"Palmas debajo de los pómulos. Sonríe empujando los pómulos hacia arriba contra las palmas. Sostén diez segundos. Cinco veces.",fl:[[64,140,64,120],[136,140,136,120]]},
+ po5:{n:"Mirada al techo, mejillas arriba",z:"pomulos",t:45,i:"Mira al techo, sonríe con la boca cerrada y lleva las mejillas hacia los ojos. Sostén diez segundos. Cinco veces.",fl:[]},
+ po7:{n:"Nudillos bajo el hueso",z:"pomulos",t:40,i:"Nudillos justo debajo del hueso del pómulo. Desliza hacia la oreja presionando hacia arriba. Ocho pasadas.",fl:[[80,134,52,120],[120,134,148,120]]},
+ po8:{n:"Pellizcos del pómulo",z:"pomulos",t:35,i:"Pellizcos suaves a lo largo del pómulo, de la nariz a la oreja. Tres pasadas por lado.",fl:[[80,122,56,116],[120,122,144,116]]},
+ po9:{n:"Gancho hacia la sien",z:"pomulos",t:40,i:"Índices en gancho debajo del pómulo. Tira suave hacia la sien y sostén cinco segundos. Seis veces.",fl:[[64,132,48,100],[136,132,152,100]]},
+ po10:{n:"Mejillas de ardilla",z:"pomulos",t:45,b:["cheekPuff"],u:.35,i:"Infla las mejillas y lleva el aire hacia arriba, hacia los pómulos. Sostén diez segundos. Cinco veces.",fl:[]},
+ po11:{n:"Sonrisa con los ojos",z:"ojos",t:40,i:"Sonríe solo con los ojos, como cuando ves a alguien que quieres, sin mover la boca. Sostén cinco segundos. Ocho veces.",fl:[]},
+ po13:{n:"Círculos hacia arriba",z:"pomulos",t:40,i:"Tres dedos en el pómulo. Círculos lentos hacia arriba y hacia afuera. Diez por lado.",fl:[]},
+ po14:{n:"La I estirada",z:"pomulos",t:40,b:["mouthSmileLeft","mouthSmileRight"],u:.4,i:"Di una I larga en silencio, estirando la sonrisa hacia las orejas y subiendo los pómulos. Sostén cinco segundos. Diez veces.",fl:[]},
+ po15:{n:"Barrido a las sienes",z:"sienes",t:40,i:"Palmas planas desde los costados de la nariz hacia las sienes, por arriba del pómulo. Diez pasadas lentas.",fl:[[80,118,48,96],[120,118,152,96]]},
+});
+const SU30=["globo","olabios","su3","su4","su5","su6","su7","su8","su9","su10","su11","su12","su13","su14","su15","su16","su17","su18","su19","su20","su21","su22","su23","su24","su25","su26","su27","su28","su29","su30"];
+const PO_MOV=["sonrisa","pez","pomulo","olabios","bajoojos","po4","po5","po7","po8","po9","po10","po11","po13","po14","po15"];
+const PO_HAB=[
+ ["Agua fría al despertar","Lávate la cara con agua bien fría. Despierta la piel y la hinchazón de la mañana baja a la vista."],
+ ["Dos cucharas en la heladera","Déjalas de noche. A la mañana desliza la parte curva del costado de la nariz hacia la sien, por arriba del pómulo. Un minuto."],
+ ["Boca arriba al dormir","De costado, la almohada aplasta el mismo lado de la cara toda la noche. Prueba boca arriba, aunque sea al empezar a dormir."],
+ ["Funda de seda o satén","Roza menos la piel que el algodón y amaneces con menos marcas."],
+ ["El celular a la altura de los ojos","Bajar la cabeza al celular tira de toda la cara hacia abajo durante horas. Súbelo."],
+ ["Mentón paralelo al piso","Hombros atrás y mentón derecho: el cuello se estira y los pómulos se ven más arriba en cada foto."],
+ ["La lengua en el paladar","Con la boca cerrada, apoya la lengua entera en el paladar. Es la postura que sostiene desde adentro la parte baja de la cara."],
+ ["Crema siempre hacia arriba","Cada vez que te pongas crema, aplícala de abajo hacia arriba y hacia afuera. Nunca hacia abajo."],
+ ["Menos sal a la noche","La cena salada es la cara hinchada de la mañana. Guárdala para el mediodía."],
+ ["Agua durante el día","Un vaso al despertar y uno con cada comida. La piel hidratada se ve más llena."],
+ ["Protector solar, todos los días","El sol es una de las principales causas de que la piel pierda firmeza. Aunque esté nublado."],
+ ["El rubor más arriba","Ponlo en la parte alta del pómulo, en dirección a la sien. La mirada se va hacia arriba y la cara se ve elevada."],
+ ["Luz en el punto alto","Un toque de iluminador o de crema con brillo justo en lo más alto del pómulo lo marca sin maquillaje pesado."],
+ ["Volumen arriba en el pelo","Un poco de volumen en la coronilla alarga el rostro y lo sube. El pelo pesado y pegado a la cara la tira hacia abajo."],
+ ["Una sonrisa de verdad con alarma","Pon tres alarmas al día para sonreír de verdad diez segundos. Es ejercicio para los pómulos y para el ánimo."],
+ ["Cinco minutos diarios ganan","Cinco minutos todos los días hacen más que media hora una vez por semana. Lo que se nota es la constancia."],
+];
+const PEST=[
+ ["Tu rutina de noche · 2 minutos",[
+  "Desmaquilla sin frotar: apoya el algodón con desmaquillante diez segundos sobre el ojo cerrado y desliza hacia abajo, una sola vez.",
+  "Con un cepillito limpio, pasa una gota de aceite de ricino (o de coco) solo por la base de las pestañas de arriba, sin que entre en el ojo.",
+  "Con el ojo cerrado, golpecitos muy suaves con la yema sobre el borde del párpado, treinta segundos.",
+  "Peina las pestañas hacia arriba con el cepillito seco."]],
+ ["Antes de empezar",[
+  "Prueba el aceite en el brazo una noche: si pica o se enrojece, no lo uses en los ojos.",
+  "Cepillito para ti sola y lavado una vez por semana.",
+  "Si el aceite te entra en el ojo, enjuaga con agua limpia."]],
+ ["Lo que las quiebra",[
+  "Frotarte los ojos, sobre todo al desmaquillarte.",
+  "Dormir con máscara.",
+  "Usar el rizador después de la máscara: se pegan y se cortan.",
+  "Pestañas postizas con pegamento todas las semanas.",
+  "Una máscara de más de tres meses: cámbiala."]],
+ ["Desde adentro",[
+  "Proteína en cada comida: huevo, legumbres, pescado, carne o yogur.",
+  "Dormir bien: la pestaña también se renueva de noche.",
+  "Paciencia: cada pestaña tarda semanas en crecer y renovarse. Mira tus fotos del día 1, 15 y 30."]],
+];
+const PROD=[
+ {id:"fascia",n:"Libera la fascia en 3 minutos",s:"Tu regalo · 6 movimientos",gratis:1,url:""},
+ {id:"frente",n:"10 movimientos para la frente",s:"Frente y entrecejo más lisos",url:""},
+ {id:"surco",n:"30 ejercicios para el surco y las líneas de marioneta",s:"Programa de 30 días",url:""},
+ {id:"pomulos",n:"Más de 30 trucos para levantar los pómulos",s:"Efecto lifting natural",url:""},
+ {id:"pestanas",n:"Pestañas más fuertes de forma natural",s:"Rutina de noche + 30 días",url:""},
+];
+Object.assign(SES,{
+ x_fascia:{n:"Libera la fascia",s:"3 minutos",tipo:"drenaje",e:["fa1","fa2","fa3","fa4","fa5","fa6"]},
+ x_frente:{n:"Los 10 de la frente",s:"Frente · 7 minutos",tipo:"yoga",e:["planchar","fr2","fr3","fr4","fr5","fr6","entrecejo","fr8","fr9","fr10"]},
+ x_frente3:{n:"Frente exprés",s:"3 minutos",tipo:"yoga",e:["fr2","fr5","fr6","fr10"]},
+ x_pomulos:{n:"Pómulos arriba",s:"Pómulos · 10 minutos",tipo:"yoga",e:PO_MOV},
+});
+for(let j=0;j<5;j++)SES["x_surco"+j]={n:"Surco y marioneta · sesión "+(j+1),s:"6 ejercicios",tipo:"yoga",e:SU30.slice(j*6,j*6+6)};
+
+let XD=null;
+async function xDatos(){if(!XD){try{XD=await (await fetch("datos.json?"+Date.now())).json()}catch(e){XD={}}}return XD}
+function tiene(p){const P=PROD.find(x=>x.id===p);if(P&&P.gratis)return true;if(E.x&&E.x[p])return true;
+ return !!(XD&&XD.x&&XD.x[p]&&XD.x[p].includes(E.ok))}
+async function porLinkExtra(){const m=location.hash.match(/^#extra=([a-z]+)\.([\w-]+)/);if(!m)return;
+ const d=await xDatos();const h=await sha(d.sal+"x:"+m[1]+":"+m[2]);
+ if(d.xk&&d.xk[m[1]]&&d.xk[m[1]].includes(h)){E.x=E.x||{};E.x[m[1]]=1;guardar();history.replaceState(null,"","#extras");if(E.ok&&E.nombre)ir("extras");toast("¡Listo! Ya tienes tu extra")}}
+async function pintarExtras(){await xDatos();
+ document.getElementById("lista-extras").innerHTML=PROD.map(P=>{const si=tiene(P.id);
+  return `<div class="zona-l" onclick="${si?`abrirProd('${P.id}')`:`quieroProd('${P.id}')`}"><div><b>${P.n}</b><br><small class="nota">${si?(P.gratis?"🎁 ":"✓ ")+P.s:"🔒 "+P.s}</small></div><span>${si?"›":"+"}</span></div>`}).join("")}
+function quieroProd(p){const P=PROD.find(x=>x.id===p);if(P.url)location.href=P.url;else toast("Muy pronto en tu tienda")}
+function lst(ks){return ks.map(k=>`<div class="zona-l" onclick="abrirEj('${k}')"><div><b>${EJ[k].n}</b><br><small class="nota">${EJ[k].b?"Con espejo guía · ":""}${EJ[k].t} s</small></div><span>›</span></div>`).join("")}
+function btn(s,t){return `<button class="btn" style="width:100%;margin:6px 0" onclick="abrirSes('${s}')">${t}</button>`}
+function abrirProd(p){const P=PROD.find(x=>x.id===p);E.xd=E.xd||{};let h="";
+ if(p==="fascia")h=`<p class="sub">Seis movimientos suaves que sueltan la tensión que tira de tu cara hacia abajo. Ideal a la mañana o antes de una foto.</p>${btn("x_fascia","Empezar · 3 minutos")}<div class="card">${lst(SES.x_fascia.e)}</div>`;
+ if(p==="frente")h=`<p class="sub">Diez movimientos para que la frente y el entrecejo se vean más lisos y relajados.</p>${btn("x_frente","Los 10 · 7 minutos")}${btn("x_frente3","Frente exprés · 3 minutos")}<div class="card">${lst(SES.x_frente.e)}</div>`;
+ if(p==="surco"){const d=E.xd.surco||1,j=(d-1)%5;
+  h=`<p class="sub">Treinta ejercicios en un programa de 30 días: una sesión corta por día, rotando para trabajar todo el contorno de la boca.</p>
+  <div class="card"><div class="eti">Día ${Math.min(d,30)} de 30</div><b>${SES["x_surco"+j].n}</b>${btn("x_surco"+j,"Empezar la de hoy")}
+  <button class="op" onclick="E.xd.surco=(E.xd.surco||1)+1;guardar();abrirProd('surco')">✓ Hecha, pasar al día ${d+1}</button></div>
+  <div class="eti" style="margin-top:16px">Los 30 ejercicios</div><div class="card">${lst(SU30)}</div>`}
+ if(p==="pomulos")h=`<p class="sub">${PO_MOV.length+PO_HAB.length} trucos: ${PO_MOV.length} movimientos guiados y ${PO_HAB.length} hábitos de todos los días que suben tus pómulos sin agujas.</p>${btn("x_pomulos","Los "+PO_MOV.length+" movimientos · 10 minutos")}
+  <div class="card">${lst(PO_MOV)}</div><div class="eti" style="margin-top:16px">Los ${PO_HAB.length} hábitos</div>
+  <div class="card">${PO_HAB.map(([t,d],i)=>`<p><b>${PO_MOV.length+i+1}. ${t}</b><br><small class="nota">${d}</small></p>`).join("")}</div>`;
+ if(p==="pestanas"){const c=E.xd.pest||[];
+  h=`<p class="sub">Una rutina de noche de dos minutos para pestañas más fuertes y cuidadas, y un calendario para no cortar la racha.</p>
+  ${PEST.map(([t,l])=>`<div class="card"><b>${t}</b>${l.map(x=>`<p><small class="nota">· ${x}</small></p>`).join("")}</div>`).join("")}
+  <div class="card"><b>Tus 30 noches</b><p><small class="nota">Toca el día cuando hagas la rutina. Saca una foto en el día 1, 15 y 30 desde la pestaña Fotos.</small></p>
+  <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px">${Array.from({length:30},(_,i)=>`<button class="op${c.includes(i+1)?" si":""}" style="padding:8px 0" onclick="pestDia(${i+1})">${i+1}</button>`).join("")}</div></div>`}
+ document.getElementById("prod-tit").textContent=P.n;document.getElementById("prod-cont").innerHTML=h;ir("prod")}
+function pestDia(n){E.xd=E.xd||{};const c=E.xd.pest=E.xd.pest||[];const i=c.indexOf(n);i<0?c.push(n):c.splice(i,1);guardar();abrirProd("pestanas")}
+porLinkExtra();
+
 </script>
 </body>
 </html>
