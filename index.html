@@ -666,7 +666,7 @@ function abrirProd(p){const P=PROD.find(x=>x.id===p);E.xd=E.xd||{};let h="";
   <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px">${Array.from({length:30},(_,i)=>`<button class="op${c.includes(i+1)?" si":""}" style="padding:8px 0" onclick="pestDia(${i+1})">${i+1}</button>`).join("")}</div></div>`}
  document.getElementById("prod-tit").textContent=P.n;document.getElementById("prod-cont").innerHTML=h;ir("prod")}
 function pestDia(n){E.xd=E.xd||{};const c=E.xd.pest=E.xd.pest||[];const i=c.indexOf(n);i<0?c.push(n):c.splice(i,1);guardar();abrirProd("pestanas")}
-porLinkExtra();
+porLinkExtra();addEventListener("hashchange",porLinkExtra);
 
 </script>
 </body>
