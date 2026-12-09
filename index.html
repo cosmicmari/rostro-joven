@@ -468,7 +468,7 @@ function pintarHoy(){const d=diaN(),et=etapa(),hh=new Date().getHours();
  document.getElementById("hoy-dia").textContent=d>84?`Día ${d} · Mantenimiento para siempre`:`Día ${d} de 84 · Semana ${semana()}`;
  const p=Math.min(100,Math.round(Object.keys(E.hechas||{}).length/84*100));
  document.getElementById("anillo-c").style.strokeDashoffset=251-251*p/100;document.getElementById("anillo-t").innerHTML=p+"%<small>MÉTODO</small>";
- const hz=E.hechas[hoyISO()]||[];
+ E.hechas=E.hechas||{};E.inicio=E.inicio||hoyISO();const hz=E.hechas[hoyISO()]||[];
  document.getElementById("hoy-ses").innerHTML=sesHoy().map(s=>`<div class="card ses" onclick="abrirSes('${s}')"><div class="ic">${icono(s)}</div><div class="t"><b>${SES[s].n}</b><small>${SES[s].s}</small></div><div class="chk ${hz.includes(s)?"si":""}">${hz.includes(s)?"✓":""}</div></div>`).join("")+
  (et===2&&d%2===0?`<p class="nota">Hoy es día de descanso de Esculpir: tu cara también se fortalece descansando.</p>`:"");
  const ck=(E.ck||{})[hoyISO()]||{},r10=hz.includes("rejuvenecer")||hz.includes("intensivo");
