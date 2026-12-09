@@ -10,7 +10,7 @@
 <meta name="robots" content="noindex">
 <title>Rostro Joven · El Método Definitivo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--noche:#1f1915;--tinta:#2b231e;--marfil:#f8f2ea;--crema:#efe4d6;--rosa:#e9cfc2;--rosa2:#d9ad9c;--terra:#b5735d;--champ:#c9a66b;--champ2:#e7cf9c;--gris:#8b7e74;--ok:#7c9a72}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -95,6 +95,63 @@ nav a.on{color:var(--tinta)}nav svg{width:24px;height:24px}
 #toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:.3s;z-index:20;pointer-events:none}
 #toast.on{opacity:1}
 </style>
+<style id="glam">
+:root{--noche:#120a1f;--tinta:#2A1340;--marfil:#f7f2fb;--crema:#ece1f6;--rosa:#e6d6f5;--rosa2:#c9a8e8;--terra:#7B3FA0;--champ:#C9A13B;--champ2:#F1DCA0;--gris:#857a96;--oro:linear-gradient(120deg,#F8E7B0 0%,#D9B45A 35%,#A9802A 55%,#F3DFA8 80%,#C9A13B 100%);--filete:rgba(201,161,59,.32)}
+html,body{background:radial-gradient(90% 50% at 100% 0%,#efe2fb 0%,transparent 60%),radial-gradient(80% 40% at 0% 100%,#f3e8fb 0%,transparent 60%),#faf7fd;background-attachment:fixed;color:var(--tinta);font-weight:300;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:500;letter-spacing:.005em;color:var(--tinta)}
+h1{font-size:36px}h2{font-size:30px}
+.eti{color:#A9802A;font-weight:500;letter-spacing:.3em;font-size:10.5px;display:flex;align-items:center;gap:10px}
+.eti:before{content:"";width:22px;height:1px;background:var(--oro)}
+.sub{color:var(--gris);font-weight:300}
+.card{background:rgba(255,255,255,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--filete);border-radius:26px;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 18px 40px -18px rgba(42,19,64,.28)}
+.hero{background:radial-gradient(1.2px 1.2px at 18% 30%,rgba(241,220,160,.9),transparent 60%),radial-gradient(1px 1px at 72% 18%,rgba(241,220,160,.8),transparent 60%),radial-gradient(1.4px 1.4px at 86% 62%,rgba(241,220,160,.7),transparent 60%),radial-gradient(1px 1px at 40% 78%,rgba(241,220,160,.6),transparent 60%),radial-gradient(120% 100% at 85% 0%,#5B2A86 0%,#2A1340 45%,#120a1f 100%);border-radius:0 0 36px 36px;box-shadow:0 24px 50px -24px rgba(42,19,64,.6)}
+.hero:before{content:"";position:absolute;left:22px;right:22px;bottom:0;height:1px;background:var(--oro);opacity:.55}
+.hero:after{background:radial-gradient(circle,rgba(241,220,160,.22),transparent 65%)}
+.hero .sub{color:#cbbbe0}.hero h1,.hero h2{color:#fff}
+.marca{background:var(--oro);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.42em}
+.anillo span{color:var(--champ2)}.anillo small{color:#cbbbe0}
+.btn{background:linear-gradient(120deg,#2A1340,#4A2370);color:#F3DFA8;border:1px solid var(--filete);letter-spacing:.08em;font-weight:400;box-shadow:0 14px 30px -12px rgba(42,19,64,.55)}
+.btn.oro{background:var(--oro);background-size:220% 100%;color:#2A1340;font-weight:500;border:0;box-shadow:0 14px 30px -12px rgba(169,128,42,.7);animation:oroMov 4s ease-in-out infinite}
+@keyframes oroMov{50%{background-position:100% 50%}}
+.btn.claro{background:rgba(255,255,255,.85);color:var(--tinta);border:1px solid var(--filete)}
+input,select{border:1px solid var(--crema);border-radius:16px;font-weight:300;background:rgba(255,255,255,.9)}
+input:focus,select:focus{outline:0;border-color:#C9A13B;box-shadow:0 0 0 4px rgba(201,161,59,.15)}
+.tile{background:rgba(255,255,255,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--filete);border-radius:24px;box-shadow:0 16px 34px -18px rgba(42,19,64,.3);transition:transform .2s}
+.tile:active{transform:scale(.98)}
+.tile .i{width:40px;height:40px;padding:8px;border-radius:50%;color:#7B3FA0;background:radial-gradient(circle at 30% 25%,#fff,#efe3fa);box-shadow:0 0 0 1px var(--filete)}
+.tile.osc{background:radial-gradient(1px 1px at 80% 20%,rgba(241,220,160,.9),transparent 60%),linear-gradient(150deg,#4A2370,#2A1340 55%,#120a1f);border-color:rgba(201,161,59,.45)}
+.tile.osc .i{color:#F1DCA0;background:rgba(241,220,160,.08);box-shadow:0 0 0 1px rgba(241,220,160,.4)}
+.ses .ic{background:radial-gradient(circle at 30% 25%,#fff,#eadcf8);box-shadow:0 0 0 1px var(--filete)}
+.chk{border-color:#C9A13B}.chk.si{background:var(--oro);border:0}
+nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));padding:9px 4px;border-radius:26px;background:rgba(255,255,255,.78);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--filete);box-shadow:0 18px 40px -16px rgba(42,19,64,.4)}
+nav a{color:#9a8fab;font-size:10.5px;position:relative}
+nav a.on{color:#2A1340}nav a.on:after{content:"";position:absolute;bottom:-5px;width:5px;height:5px;border-radius:50%;background:var(--oro);box-shadow:0 0 8px rgba(201,161,59,.8)}
+.wrap{padding-bottom:130px}
+.etapa{border-bottom:1px solid rgba(201,161,59,.18)}
+.etapa .n{border-color:#C9A13B;color:#7B3FA0}.etapa.on .n{background:var(--oro);color:#2A1340;border:0;box-shadow:0 6px 16px -6px rgba(169,128,42,.8)}
+.semanas i{background:#f1e8fa;color:#857a96;border-radius:50%}
+.semanas i.h{background:var(--oro);color:#2A1340}.semanas i.a{outline:1.5px solid #7B3FA0;color:#2A1340}
+.zona-l{border-bottom:1px solid rgba(201,161,59,.18)}
+.op{background:rgba(255,255,255,.85);border:1px solid var(--crema);border-radius:16px;font-weight:300}
+.op.si{border-color:#C9A13B;background:#fbf6e9;box-shadow:0 0 0 3px rgba(201,161,59,.12)}
+.pill{background:#f1e8fa;color:#7B3FA0}
+#rep{background:radial-gradient(120% 70% at 50% 0%,#4A2370 0%,#2A1340 45%,#120a1f 100%)}
+#rep .barra{background:rgba(241,220,160,.15)}#rep .barra i{background:var(--oro)}
+#rep .ins{color:#d8cbe8}
+#rep .reloj{background:var(--oro);-webkit-background-clip:text;background-clip:text;color:transparent}
+#rep .ctrl button{border-color:rgba(241,220,160,.35)}
+#rep .ctrl .pp{background:var(--oro);color:#2A1340;box-shadow:0 0 30px rgba(201,161,59,.45)}
+.comp,.mini img,.mini span{background:#efe5f8}
+.comp .lin:after{color:#2A1340;box-shadow:0 0 0 1px var(--filete)}
+#toast{background:linear-gradient(120deg,#2A1340,#4A2370);color:#F3DFA8;border:1px solid var(--filete)}
+.pant.on .card,.pant.on .tile{animation:sube .5s cubic-bezier(.2,.7,.2,1) both}
+.pant.on .grid .tile:nth-child(2){animation-delay:.05s}.pant.on .grid .tile:nth-child(3){animation-delay:.1s}.pant.on .grid .tile:nth-child(4){animation-delay:.15s}
+@keyframes sube{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.card:empty{display:none}
+.gl{display:inline-block;width:13px;height:13px;margin-right:6px;vertical-align:-2px;color:#A9802A;font-style:normal;font-size:12px;line-height:13px;text-align:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+
 </head>
 <body>
 <div class="wrap">
@@ -393,7 +450,7 @@ function icono(s){const e=EJ[SES[s].e[1]||SES[s].e[0]];return cara(e.z,[],46)}
 
 /* ===================== HOY ===================== */
 function pintarHoy(){const d=diaN(),et=etapa(),hh=new Date().getHours();
- document.getElementById("hoy-saludo").textContent=(hh<12?"Buen día, ":hh<20?"Buenas tardes, ":"Buenas noches, ")+E.nombre;
+ document.getElementById("hoy-saludo").textContent=(hh<12?"Buen día":hh<20?"Buenas tardes":"Buenas noches")+(E.nombre?", "+E.nombre:"");
  document.getElementById("hoy-etapa").textContent=`Etapa ${et+1} · ${ETAPAS[et].n}`;
  document.getElementById("hoy-dia").textContent=d>84?`Día ${d} · Mantenimiento para siempre`:`Día ${d} de 84 · Semana ${semana()}`;
  const p=Math.min(100,Math.round(Object.keys(E.hechas||{}).length/84*100));
@@ -643,7 +700,7 @@ async function porLinkExtra(){const m=location.hash.match(/^#extra=([a-z]+)\.([\
  if(d.xk&&d.xk[m[1]]&&d.xk[m[1]].includes(h)){E.x=E.x||{};E.x[m[1]]=1;guardar();history.replaceState(null,"","#extras");if(E.ok&&E.nombre)ir("extras");toast("¡Listo! Ya tienes tu extra")}}
 async function pintarExtras(){await xDatos();
  document.getElementById("lista-extras").innerHTML=PROD.map(P=>{const si=tiene(P.id);
-  return `<div class="zona-l" onclick="${si?`abrirProd('${P.id}')`:`quieroProd('${P.id}')`}"><div><b>${P.n}</b><br><small class="nota">${si?(P.gratis?"🎁 ":"✓ ")+P.s:"🔒 "+P.s}</small></div><span>${si?"›":"+"}</span></div>`}).join("")}
+  return `<div class="zona-l" onclick="${si?`abrirProd('${P.id}')`:`quieroProd('${P.id}')`}"><div><b>${P.n}</b><br><small class="nota">${si?(P.gratis?"<span class=\"gl\">✦</span>":"<span class=\"gl\">✓</span>")+P.s:"<svg class=\"gl\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"><rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"2\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/></svg>"+P.s}</small></div><span>${si?"›":"+"}</span></div>`}).join("")}
 function quieroProd(p){const P=PROD.find(x=>x.id===p);if(P.url)location.href=P.url;else toast("Muy pronto en tu tienda")}
 function lst(ks){return ks.map(k=>`<div class="zona-l" onclick="abrirEj('${k}')"><div><b>${EJ[k].n}</b><br><small class="nota">${EJ[k].b?"Con espejo guía · ":""}${EJ[k].t} s</small></div><span>›</span></div>`).join("")}
 function btn(s,t){return `<button class="btn" style="width:100%;margin:6px 0" onclick="abrirSes('${s}')">${t}</button>`}
