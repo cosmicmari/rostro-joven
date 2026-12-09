@@ -205,6 +205,7 @@ nav a.on{color:#2A1340}nav a.on:after{content:"";position:absolute;bottom:-5px;w
   </div>
   <div class="eti" style="margin-top:22px">Tu sesión de hoy</div>
   <div id="hoy-ses"></div>
+  <div class="card" id="hoy-check"></div>
   <div class="grid">
     <div class="tile osc" onclick="abrirSes('sos')"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><div><b>SOS 3 minutos</b><small>Me desperté hinchada · tengo un evento</small></div></div>
     <div class="tile" onclick="ir('fotos')"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg><div><b>Mi antes y después</b><small id="hoy-foto">Tu foto de hoy</small></div></div>
@@ -227,8 +228,12 @@ nav a.on{color:#2A1340}nav a.on:after{content:"";position:absolute;bottom:-5px;w
     <h3>Qué cambia y cuándo</h3>
     <p><b>Desde el día 1:</b> la sesión de la mañana mueve el líquido que se acumula al dormir. Muchas mujeres notan la cara menos hinchada al terminar.</p>
     <p><b>Semanas 3 a 6:</b> los músculos de la cara empiezan a responder. Se siente más firme al tacto.</p>
+    <p><b>Cómo funciona:</b> los ejercicios con resistencia hacen crecer los músculos de mejillas, mandíbula y cuello. Más volumen debajo de la piel levanta el surco y la línea de la mandíbula.</p>
     <p><b>Semanas 8 a 20:</b> los cambios se ven en las fotos. En un estudio de la Universidad Northwestern (JAMA Dermatology, 2018), mujeres de 40 a 65 años que hicieron ejercicios faciales a diario 8 semanas, y después día por medio, tuvieron mejillas más llenas y se las vio más jóvenes en las fotos a las 20 semanas.</p>
-    <p class="nota">Por eso el método dura 12 semanas y después queda para siempre: tu rutina de mantenimiento.</p>
+    <p><b>La dosis, sin verso:</b> en el estudio fueron 30 minutos por día. Tus 10 minutos diarios son lo esencial; si quieres ir más rápido, usa el modo intensivo cuando tengas tiempo.</p>
+    <p><b>Frente y entrecejo:</b> esas líneas se marcan de tanto contraer. Por eso no las entrenamos: las aflojamos, y el espejo guía te avisa cuando frunces.</p>
+    <p><b>Lo que suma de verdad:</b> protector solar todos los días (en un estudio de 4 años y medio la piel envejeció un 24 % menos que en quienes lo usaban solo a veces) y una crema de noche con retinoide.</p>
+    <p class="nota">Tu prueba son tus fotos: una cada dos semanas, con la misma luz. Por eso el método dura 12 semanas y después queda para siempre: tu rutina de mantenimiento.</p>
   </div>
 </section>
 
@@ -367,22 +372,31 @@ const EJ={
  planchar:{n:"Planchar la frente",z:"frente",t:60,b:["browInnerUp"],u:.35,i:"Palmas planas sobre la frente, tirando suave hacia arriba. Intenta subir las cejas contra tus manos sin dejar que la piel se arrugue. Sostén 8 segundos. Seis veces.",fl:[[100,70,100,40]]},
  entrecejo:{n:"Soltar el entrecejo",z:"entrecejo",t:45,i:"Pellizcos suaves a lo largo de las cejas, de adentro hacia afuera. Tres pasadas. Después alisa el entrecejo con dos dedos hacia arriba.",fl:[[92,84,70,86],[108,84,130,86]]},
  olabios:{n:"La O que rejuvenece",z:"labios",t:60,b:["mouthFunnel"],u:.35,i:"Forma una O alargada con la boca, labio de arriba sobre los dientes. Sonríe hacia arriba manteniendo la O. Sostén 10 segundos. Seis veces.",fl:[[100,174,100,156]]},
+ mejilla:{n:"Mejillas contra los dedos",z:"pomulos",t:90,b:["mouthSmileLeft","mouthSmileRight"],u:.45,i:"Apoya los índices sobre los pómulos y empuja suave hacia abajo. Sonríe con la boca cerrada llevando los pómulos hacia arriba, contra tus dedos. Sostén {s} segundos y suelta. Cinco veces. Es el que más volumen le devuelve a la mejilla.",fl:[[64,140,64,112],[136,140,136,112]]},
+ surcof:{n:"Surco contra la presión",z:"surco",t:75,b:["mouthSmileLeft","mouthSmileRight"],u:.3,i:"Labios juntos y relajados. Apoya dos dedos en cada surco, al costado de la nariz. Sube las comisuras hacia los pómulos contra la presión de los dedos, sin entrecerrar los ojos. Sostén {s} segundos. Cinco veces.",fl:[[84,160,76,136],[116,160,124,136]]},
+ airep:{n:"Aire contra las palmas",z:"surco",t:60,b:["cheekPuff"],u:.35,i:"Infla las mejillas y apoya las palmas encima. Empuja el aire contra tus manos sin soltarlo. Sostén {s} segundos, suelta y respira. Cinco veces.",fl:[[52,140,70,140],[148,140,130,140]]},
+ mentonres:{n:"Mandíbula contra el puño",z:"papada",t:75,b:["jawOpen"],u:.3,i:"Apoya el puño debajo del mentón. Abre la boca muy lento empujando contra el puño, que casi no la deja bajar. Sostén {s} segundos. Seis veces. Afirma la línea de la mandíbula y la papada.",fl:[[100,222,100,206]]},
+ cuellof:{n:"Cuello que sube",z:"cuello",t:75,b:["mouthShrugLower"],u:.3,i:"Siéntate derecha y mira un poco hacia arriba. Lleva el labio de abajo sobre el de arriba y tensa el frente del cuello hacia el mentón. Sostén {s} segundos. Cinco veces. Trabaja la caída de la cara de bulldog.",fl:[[76,240,80,206],[124,240,120,206]]},
+ frenteq:{n:"Frente quieta",z:"frente",t:60,b:["browInnerUp","browOuterUpLeft","browOuterUpRight"],u:.18,inv:1,i:"Apoya la palma sobre la frente, sin presionar. Mira arriba, abajo y a los costados moviendo solo los ojos. La frente no se mueve bajo tu mano: si la sientes subir, afloja. Las líneas de la frente se borran dejando de usarlas.",fl:[]},
+ cejas:{n:"Entrecejo en reposo",z:"entrecejo",t:45,b:["browDownLeft","browDownRight"],u:.18,inv:1,i:"Cierra los ojos y apoya dos dedos en el entrecejo, sin apretar. Respira lento y siente cómo se ablanda. Si se junta, suéltalo. Le enseñas a tu cara a no fruncir.",fl:[]},
  sienes:{n:"Círculos en las sienes",z:"sienes",t:35,i:"Círculos lentos en las sienes con tres dedos, hacia atrás. Afloja la mandíbula. Respira.",fl:[]},
 };
 const SES={
+ rejuvenecer:{n:"Rejuvenecer",s:"Fuerza facial · 10 minutos",tipo:"yoga",e:["calor","mejilla","surcof","airep","mentonres","cuellof","lengua","frenteq","cejas"]},
+ intensivo:{n:"Modo intensivo",s:"La dosis del estudio · 30 minutos",tipo:"yoga",e:["calor","mejilla","surcof","airep","mentonres","cuellof","lengua","mejilla","surcof","airep","mentonres","cuellof","lengua","mejilla","surcof","airep","mentonres","cuellof","lengua","sonrisa","pez","globo","olabios","mandfirme","frenteq","cejas"]},
  despertar:{n:"Despertar",s:"Desinflamar · 6 minutos",tipo:"drenaje",e:["resp","clav","cuello","mand","pomulo","bajoojos","frente","cierre"]},
  ojos:{n:"Mirada y pómulos",s:"Yoga facial · 8 minutos",tipo:"yoga",e:["calor","sonrisa","pez","vojos","bajoojos","sienes"]},
  mandibula:{n:"Mandíbula y cuello",s:"Yoga facial · 8 minutos",tipo:"yoga",e:["calor","lengua","beso","mandfirme","globo","cuello"]},
- frente:{n:"Frente y boca",s:"Yoga facial · 8 minutos",tipo:"yoga",e:["calor","planchar","entrecejo","olabios","globo","sienes"]},
- esculpir:{n:"Esculpir completo",s:"Yoga facial · 18 minutos",tipo:"yoga",e:["calor","sonrisa","pez","vojos","lengua","beso","mandfirme","planchar","entrecejo","olabios","globo","sienes"]},
+ frente:{n:"Frente y boca",s:"Yoga facial · 8 minutos",tipo:"yoga",e:["calor","frenteq","cejas","entrecejo","olabios","globo","sienes"]},
+ esculpir:{n:"Esculpir completo",s:"Yoga facial · 18 minutos",tipo:"yoga",e:["calor","sonrisa","pez","vojos","lengua","beso","mandfirme","frenteq","cejas","olabios","globo","sienes"]},
  sos:{n:"SOS 3 minutos",s:"Para la mañana difícil",tipo:"drenaje",e:["clav","mand","pomulo","bajoojos"],corto:.6},
  noche:{n:"Soltar la noche",s:"Relajar · 4 minutos",tipo:"drenaje",e:["calor","entrecejo","sienes","cuello","resp"]},
 };
-const ZONAS=[["Papada y cuello",["lengua","beso","mandfirme","cuello"]],["Ojeras y bolsas",["clav","bajoojos","vojos"]],["Pómulos caídos",["sonrisa","pez","pomulo"]],["Surco y boca",["globo","olabios"]],["Frente y entrecejo",["planchar","entrecejo","frente"]],["Mandíbula definida",["mand","mandfirme"]]];
+const ZONAS=[["Papada y cuello",["mentonres","cuellof","lengua","beso","cuello"]],["Ojeras y bolsas",["clav","bajoojos","vojos"]],["Pómulos caídos",["mejilla","sonrisa","pez","pomulo"]],["Surco y boca",["surcof","airep","globo","olabios"]],["Frente y entrecejo",["frenteq","cejas","entrecejo","frente"]],["Mandíbula definida",["mentonres","cuellof","mand","mandfirme"]]];
 const ETAPAS=[
- {n:"Desinflamar",sem:[1,2],d:"Tu cara aprende a soltar el líquido de la noche. Despertar cada mañana y una sesión corta de yoga facial."},
- {n:"Rejuvenecer",sem:[3,8],d:"Los músculos de la cara despiertan. Despertar cada mañana y una sesión de yoga facial por día, rotando zonas."},
- {n:"Esculpir",sem:[9,12],d:"Consolidas. Despertar cada mañana y Esculpir completo día por medio. Después, tu rutina para siempre."},
+ {n:"Desinflamar",sem:[1,2],d:"Aprendes los movimientos con sostenes cortos (6 segundos). Rejuvenecer 10 minutos cada día y Despertar si amaneces hinchada."},
+ {n:"Rejuvenecer",sem:[3,8],d:"Sostenes de 8 a 10 segundos. Es la fase del estudio: fuerza todos los días para que el músculo tome volumen."},
+ {n:"Esculpir",sem:[9,12],d:"Sostenes de 12 segundos. Consolidas lo ganado. Después, 3 o 4 veces por semana alcanzan para mantenerlo."},
 ];
 const ROT=["ojos","mandibula","frente"];
 
@@ -393,11 +407,10 @@ function hoyISO(d=new Date()){return new Date(d.getTime()-d.getTimezoneOffset()*
 function diaN(){if(!E.inicio)return 1;return Math.floor((new Date(hoyISO())-new Date(E.inicio))/864e5)+1}
 function semana(){return Math.min(12,Math.ceil(diaN()/7))}
 function etapa(){const s=semana();return s<=2?0:s<=8?1:2}
-function sesHoy(){const d=diaN(),et=etapa(),l=["despertar"];
- if(et===0)l.push(d%2?"ojos":"mandibula");
- else if(et===1)l.push(ROT[(d-1)%3]);
- else if(d%2)l.push("esculpir");
- return l}
+function sesHoy(){const d=diaN();if(d>84&&d%2===0)return["despertar"];return["rejuvenecer","despertar"]}
+function seg(){const w=semana();return w<=2?6:w<=5?8:w<=8?10:12}
+function txt(e){return e.i.replace("{s}",seg())}
+function toggleCk(k){const h=hoyISO();E.ck=E.ck||{};E.ck[h]=E.ck[h]||{};E.ck[h][k]=!E.ck[h][k];guardar();pintarHoy()}
 function toast(t){const e=document.getElementById("toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),2200)}
 
 /* ===================== ACCESO ===================== */
@@ -458,7 +471,14 @@ function pintarHoy(){const d=diaN(),et=etapa(),hh=new Date().getHours();
  const hz=E.hechas[hoyISO()]||[];
  document.getElementById("hoy-ses").innerHTML=sesHoy().map(s=>`<div class="card ses" onclick="abrirSes('${s}')"><div class="ic">${icono(s)}</div><div class="t"><b>${SES[s].n}</b><small>${SES[s].s}</small></div><div class="chk ${hz.includes(s)?"si":""}">${hz.includes(s)?"✓":""}</div></div>`).join("")+
  (et===2&&d%2===0?`<p class="nota">Hoy es día de descanso de Esculpir: tu cara también se fortalece descansando.</p>`:"");
- const f=fotos(),hito=[1,7,14,21,30,45,60,84].find(x=>x>=d);
+ const ck=(E.ck||{})[hoyISO()]||{},r10=hz.includes("rejuvenecer")||hz.includes("intensivo");
+ const fila=(si,t,n,k)=>`<div class="zona-l" ${k?`onclick="toggleCk('${k}')"`:""}><div><b style="font-size:18px">${t}</b><br><small class="nota">${n}</small></div><div class="chk ${si?"si":""}">${si?"✓":""}</div></div>`;
+ document.getElementById("hoy-check").innerHTML=`<div class="eti">Tus 3 de hoy</div>`+
+  fila(r10,"10 minutos de fuerza facial","Se marca sola al terminar Rejuvenecer.")+
+  fila(ck.sol,"Protector solar a la mañana","Lo que más frena el envejecimiento de la piel, todos los días.","sol")+
+  fila(ck.noche,"Crema de noche con retinoide","Retinol, o la que te indicó tu dermatóloga.","noche")+
+  `<p class="nota" style="margin:12px 0 0;cursor:pointer" onclick="abrirSes('intensivo')">¿Hoy tienes más tiempo? <u>Modo intensivo · 30 minutos</u>, la dosis del estudio.</p>`;
+ const f=fotos(),hito=[1,14,28,42,56,70,84].find(x=>x>=d);
  document.getElementById("hoy-foto").textContent=f.some(x=>x.d===hoyISO())?"Foto de hoy guardada ✓":(hito===d?"¡Hoy toca foto!":`Próxima foto: día ${hito||d}`);
  const C=["Duerme boca arriba con la cabeza un poco más alta: amaneces menos hinchada.","Un vaso de agua al despertar, antes del café. La linfa se mueve mejor hidratada.","La sal de la cena se ve en la cara de la mañana. Esta noche, menos.","Presión de pluma en el drenaje: si sientes tu pulso, estás apretando de más.","En el yoga facial, la frente quieta. Si se arruga, mírate en el espejo y suelta.","Hazlo siempre a la misma hora: el hábito vale más que la sesión perfecta.","Si un día no puedes, haz el SOS de 3 minutos. Volver es lo que cambia la cara."];
  document.getElementById("hoy-consejo").innerHTML=`<div class="eti">Consejo del día</div><p style="margin:0">${C[(d-1)%C.length]}</p>`}
@@ -484,10 +504,10 @@ function mostrarPaso(){const k=R.lista[R.i],e=EJ[k];R.t=dur(k);R.hold=0;
  document.getElementById("r-bar").style.width=(R.i/R.lista.length*100)+"%";
  document.getElementById("r-ilus").innerHTML=cara(e.z,e.fl);
  document.getElementById("r-zona").textContent=e.z.replace("bajoojos","bajo los ojos").replace("clavicula","clavículas").replace("pomulos","pómulos");
- document.getElementById("r-tit").textContent=e.n;document.getElementById("r-ins").textContent=e.i;
+ document.getElementById("r-tit").textContent=e.n;document.getElementById("r-ins").textContent=txt(e);
  document.getElementById("r-modo").style.display=e.b?"":"none";
  if(!e.b&&ESP.on)verEspejo(false);if(e.b&&ESP.pref)verEspejo(true);
- pintarReloj();decir(e.n+". "+e.i)}
+ pintarReloj();decir(e.n+". "+txt(e))}
 function pintarReloj(){document.getElementById("r-reloj").textContent=`${Math.floor(R.t/60)}:${String(R.t%60).padStart(2,"0")}`}
 function tic(){if(R.pausa)return;const e=EJ[R.lista[R.i]];
  R.t--;pintarReloj();if(R.t===10&&dur(R.lista[R.i])>30)decir("Diez segundos más");if(R.t<=0)paso(1)}
@@ -496,7 +516,7 @@ function pausa(){R.pausa=!R.pausa;document.getElementById("r-pp").textContent=R.
 function terminar(){clearInterval(R.iv);verEspejo(false);document.getElementById("r-bar").style.width="100%";
  const h=hoyISO();E.hechas=E.hechas||{};E.hechas[h]=[...new Set([...(E.hechas[h]||[]),R.s])];guardar();
  document.getElementById("r-esc").style.display="none";document.getElementById("r-ctrl").style.display="none";document.getElementById("r-fin").classList.add("on");
- const T={despertar:"Mírate ahora en el espejo. Esa es la cara que vas a ver cada mañana.",sos:"Listo para salir. Bebe un vaso de agua y ve tranquila.",esculpir:"Sesión completa. Mañana descansa de Esculpir: el músculo se fortalece en el descanso."};
+ const T={rejuvenecer:"Diez minutos de fuerza. Así, día a día, la cara recupera volumen: el cambio se ve en tus fotos desde la semana 8.",intensivo:"Hiciste la dosis completa del estudio. Mañana vuelves a tus 10 minutos.",despertar:"Mírate ahora en el espejo. Esa es la cara que vas a ver cada mañana.",sos:"Listo para salir. Bebe un vaso de agua y ve tranquila.",esculpir:"Sesión completa. Mañana descansa de Esculpir: el músculo se fortalece en el descanso."};
  const t=T[R.s]||"Una sesión más. Así se construye un rostro joven: volviendo.";document.getElementById("r-fin-t").textContent=t;decir("Hecho. "+t)}
 function cerrarRep(){clearInterval(R.iv);speechSynthesis.cancel();verEspejo(false);document.getElementById("rep").classList.remove("on");pintarHoy()}
 function toggleVoz(){E.voz=E.voz?0:1;guardar();document.getElementById("r-voz").textContent=E.voz?"🔈":"🔇";if(!E.voz)speechSynthesis.cancel()}
@@ -527,8 +547,11 @@ function bucle(){if(!ESP.on)return;const v=document.getElementById("v-esp"),cv=d
    c.fillStyle="rgba(231,207,156,.35)";for(let i=0;i<L.length;i+=14){c.beginPath();c.arc(L[i].x*cv.width,L[i].y*cv.height,1,0,7);c.fill()}
    (PT[e.z]||[]).forEach(i=>{const p=L[i];const g=c.createRadialGradient(p.x*cv.width,p.y*cv.height,0,p.x*cv.width,p.y*cv.height,cv.width*.035);g.addColorStop(0,"rgba(233,207,194,.4)");g.addColorStop(1,"rgba(233,207,194,0)");c.fillStyle=g;c.beginPath();c.arc(p.x*cv.width,p.y*cv.height,cv.width*.035,0,7);c.fill()});
    if(e.b&&r.faceBlendshapes&&r.faceBlendshapes[0]){const m={};r.faceBlendshapes[0].categories.forEach(k=>m[k.categoryName]=k.score);
-    const val=e.b.reduce((a,k)=>a+(m[k]||0),0)/e.b.length,pct=Math.min(1,val/e.u);med.style.width=(pct*100)+"%";
-    const antes=ESP.bien;ESP.bien=pct>=1;av.textContent=ESP.bien?"¡Así! Sostén.":"Un poquito más…";
+    const val=e.b.reduce((a,k)=>a+(m[k]||0),0)/e.b.length,pct=e.inv?(val<=e.u?1:Math.max(0,1-(val-e.u)/(e.u*2))):Math.min(1,val/e.u);med.style.width=(pct*100)+"%";
+    const antes=ESP.bien;ESP.bien=pct>=1;av.textContent=e.inv?(ESP.bien?"Así, quieta. Muy bien.":"Afloja… que no se mueva."):(ESP.bien?"¡Así! Sostén.":"Un poquito más…");
+    const fr=((m.browDownLeft||0)+(m.browDownRight||0))/2,fu=m.browInnerUp||0;
+    if(!e.inv&&e.z!=="entrecejo"&&fr>.4)av.textContent="Afloja el entrecejo: que trabaje solo la zona.";
+    else if(!e.inv&&e.z!=="frente"&&fu>.5)av.textContent="Deja la frente quieta.";
     if(ESP.bien&&!antes&&navigator.vibrate)navigator.vibrate(30)}
    else{ESP.bien=true;med.style.width="100%";av.textContent="Sigue el movimiento sobre las zonas iluminadas."}}
   else{ESP.bien=false;med.style.width="0";av.textContent="Acerca la cara a la cámara, con luz de frente."}}
@@ -549,7 +572,7 @@ function pintarFotos(){const f=fotos(),a=document.getElementById("c-a"),b=docume
  if(f.length){a.src=f[0].u;b.src=f[f.length-1].u;document.getElementById("c-ta").textContent="Día "+f[0].n;document.getElementById("c-tb").textContent="Día "+f[f.length-1].n;
   msg.textContent=f.length<2?"Tu primera foto está guardada. Desde la próxima vas a poder comparar.":"Desliza para comparar."}
  else{a.removeAttribute("src");b.removeAttribute("src");msg.textContent="Saca tu foto del día 1: dentro de unas semanas vas a agradecerla."}
- const hitos=[1,7,14,21,30,45,60,84];document.getElementById("mini").innerHTML=hitos.map(h=>{const x=f.find(y=>y.n===h)||f.find(y=>Math.abs(y.n-h)<=2);return `<div>${x?`<img src="${x.u}">`:"<span>＋</span>"}Día ${h}</div>`}).join("")}
+ const hitos=[1,14,28,42,56,70,84];document.getElementById("mini").innerHTML=hitos.map(h=>{const x=f.find(y=>y.n===h)||f.find(y=>Math.abs(y.n-h)<=2);return `<div>${x?`<img src="${x.u}">`:"<span>＋</span>"}Día ${h}</div>`}).join("")}
 (function(){const c=document.getElementById("comp");function mv(e){const r=c.getBoundingClientRect(),x=((e.touches?e.touches[0].clientX:e.clientX)-r.left)/r.width*100,p=Math.max(0,Math.min(100,x));
  document.getElementById("c-b").style.clipPath=`inset(0 0 0 ${p}%)`;document.getElementById("c-l").style.left=p+"%"}
  c.addEventListener("pointermove",e=>{if(e.buttons||e.pointerType==="touch")mv(e)});c.addEventListener("touchmove",mv,{passive:true});c.addEventListener("pointerdown",mv)})();
