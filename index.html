@@ -232,7 +232,6 @@ nav a.on{color:#2A1340}nav a.on:after{content:"";position:absolute;bottom:-5px;w
     <p><b>Semanas 8 a 20:</b> los cambios se ven en las fotos. En un estudio de la Universidad Northwestern (JAMA Dermatology, 2018), mujeres de 40 a 65 años que hicieron ejercicios faciales a diario 8 semanas, y después día por medio, tuvieron mejillas más llenas y se las vio más jóvenes en las fotos a las 20 semanas.</p>
     <p><b>La dosis, sin verso:</b> en el estudio fueron 30 minutos por día. Tus 10 minutos diarios son lo esencial; si quieres ir más rápido, usa el modo intensivo cuando tengas tiempo.</p>
     <p><b>Frente y entrecejo:</b> esas líneas se marcan de tanto contraer. Por eso no las entrenamos: las aflojamos, y el espejo guía te avisa cuando frunces.</p>
-    <p><b>Lo que suma de verdad:</b> protector solar todos los días (en un estudio de 4 años y medio la piel envejeció un 24 % menos que en quienes lo usaban solo a veces) y una crema de noche con retinoide.</p>
     <p class="nota">Tu prueba son tus fotos: una cada dos semanas, con la misma luz. Por eso el método dura 12 semanas y después queda para siempre: tu rutina de mantenimiento.</p>
   </div>
 </section>
@@ -473,10 +472,8 @@ function pintarHoy(){const d=diaN(),et=etapa(),hh=new Date().getHours();
  (et===2&&d%2===0?`<p class="nota">Hoy es día de descanso de Esculpir: tu cara también se fortalece descansando.</p>`:"");
  const ck=(E.ck||{})[hoyISO()]||{},r10=hz.includes("rejuvenecer")||hz.includes("intensivo");
  const fila=(si,t,n,k)=>`<div class="zona-l" ${k?`onclick="toggleCk('${k}')"`:""}><div><b style="font-size:18px">${t}</b><br><small class="nota">${n}</small></div><div class="chk ${si?"si":""}">${si?"✓":""}</div></div>`;
- document.getElementById("hoy-check").innerHTML=`<div class="eti">Tus 3 de hoy</div>`+
+ document.getElementById("hoy-check").innerHTML=`<div class="eti">Tu objetivo de hoy</div>`+
   fila(r10,"10 minutos de fuerza facial","Se marca sola al terminar Rejuvenecer.")+
-  fila(ck.sol,"Protector solar a la mañana","Lo que más frena el envejecimiento de la piel, todos los días.","sol")+
-  fila(ck.noche,"Crema de noche con retinoide","Retinol, o la que te indicó tu dermatóloga.","noche")+
   `<p class="nota" style="margin:12px 0 0;cursor:pointer" onclick="abrirSes('intensivo')">¿Hoy tienes más tiempo? <u>Modo intensivo · 30 minutos</u>, la dosis del estudio.</p>`;
  const f=fotos(),hito=[1,14,28,42,56,70,84].find(x=>x>=d);
  document.getElementById("hoy-foto").textContent=f.some(x=>x.d===hoyISO())?"Foto de hoy guardada ✓":(hito===d?"¡Hoy toca foto!":`Próxima foto: día ${hito||d}`);
