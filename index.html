@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2A1340">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Rostro Joven">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
 <meta name="theme-color" content="#1f1915">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Rostro Joven">
@@ -209,6 +217,7 @@ nav a.on{color:#2A1340}nav a.on:after{content:"";position:absolute;bottom:-5px;w
   <div class="eti" style="margin-top:22px">Tu sesión de hoy</div>
   <div id="hoy-ses"></div>
   <div class="card" id="hoy-check"></div>
+  <div class="card inst" data-donde="hoy" style="display:none"></div>
   <div class="grid">
     <div class="tile osc" onclick="abrirSes('sos')"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><div><b>SOS 3 minutos</b><small>Me desperté hinchada · tengo un evento</small></div></div>
     <div class="tile" onclick="ir('fotos')"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg><div><b>Mi antes y después</b><small id="hoy-foto">Tu foto de hoy</small></div></div>
@@ -310,7 +319,7 @@ nav a.on{color:#2A1340}nav a.on:after{content:"";position:absolute;bottom:-5px;w
     <label class="nota">Voz guía</label>
     <select id="voz-on" onchange="guardarAj()"><option value="1">Con voz</option><option value="0">Sin voz</option></select>
     <label class="nota">Recordarme (agrega la alarma en tu teléfono)</label>
-    <p class="nota">Tip: en tu iPhone o Android, abre este método desde el navegador, toca «Compartir» o el menú ⋮ y elige «Agregar a pantalla de inicio». Queda como una app.</p>
+    <div class="inst" data-donde="yo" style="display:none"></div>
     <button class="btn claro" onclick="if(confirm('¿Empezar el método de nuevo desde el día 1? Tus fotos se mantienen.')){E.inicio=hoyISO();E.hechas={};guardar();ir('hoy')}">Reiniciar el método</button>
     <button class="btn claro" style="margin-top:8px" onclick="salir()">Cerrar sesión</button>
   </div>
@@ -429,13 +438,32 @@ async function porLink(){const m=location.hash.match(/^#acceso=([\w-]+)/);if(!m)
   if(d.k&&d.k.includes(h)){E.ok=h;E.mail=E.mail||"link";guardar();history.replaceState(null,"","#hoy");return true}}catch(e){}return false}
 function salir(){delete E.ok;guardar();location.reload()}
 
+
+/* ===================== INSTALAR ===================== */
+let DEF=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();DEF=e;pintarInst()});
+addEventListener("appinstalled",()=>{DEF=null;toast("¡Listo! Ya la tienes en tu celular");pintarInst()});
+function instalada(){return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}
+function esIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)}
+async function instalar(){if(!DEF)return;DEF.prompt();await DEF.userChoice;DEF=null;pintarInst()}
+function pintarInst(){document.querySelectorAll(".inst").forEach(c=>{
+ if(instalada()||(c.dataset.donde==="hoy"&&E.instNo)){c.style.display="none";return}c.style.display="";
+ const ic=`<img src="icons/icon-192.png" alt="" style="width:58px;height:58px;border-radius:15px;flex:none;box-shadow:0 8px 20px -8px rgba(42,19,64,.6)">`;
+ let h=`<div class="eti">Tu app</div><div class="fila" style="margin-bottom:10px">${ic}<div><b style="font:500 21px 'Cormorant Garamond'">Instálala en tu celular</b><br><small class="nota">Con su ícono, a pantalla completa, a un toque cada mañana.</small></div></div>`;
+ if(DEF)h+=`<button class="btn oro" onclick="instalar()">Instalar la app</button>`;
+ else if(esIOS())h+=`<ol class="nota" style="margin:6px 0 0;padding-left:20px;line-height:1.7"><li>Abre este link en <b>Safari</b>.</li><li>Toca <b>Compartir</b> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="vertical-align:-3px"><path d="M12 3v12M7 8l5-5 5 5"/><rect x="4" y="11" width="16" height="10" rx="2"/></svg> (abajo o arriba de la pantalla).</li><li>Elige <b>Agregar a pantalla de inicio</b> y toca <b>Agregar</b>.</li><li>Ábrela desde el ícono y entra con el <b>mail de tu compra</b>.</li></ol>`;
+ else h+=`<p class="nota" style="margin:6px 0 0">Abre el menú <b>⋮</b> de tu navegador y elige <b>Instalar app</b> o <b>Agregar a pantalla de inicio</b>.</p>`;
+ if(c.dataset.donde==="hoy")h+=`<p class="nota" style="margin:10px 0 0;text-align:right;cursor:pointer" onclick="E.instNo=1;guardar();pintarInst()">Ahora no</p>`;
+ c.innerHTML=h})}
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+
 /* ===================== NAVEGACIÓN ===================== */
 function ir(p){document.querySelectorAll(".pant").forEach(s=>s.classList.toggle("on",s.id==="p-"+p));
  document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.p===p));
  document.getElementById("nav").style.display=["login","bienv"].includes(p)?"none":"flex";
  if(p!=="fotos")pararCam("v-foto");
  ({hoy:pintarHoy,metodo:pintarMetodo,zonas:pintarZonas,extras:pintarExtras,fotos:pintarFotos,detective:pintarDet,yo:pintarYo}[p]||(()=>{}))();
- scrollTo(0,0);if(location.hash!=="#"+p)history.replaceState(null,"","#"+p)}
+ pintarInst();scrollTo(0,0);if(location.hash!=="#"+p)history.replaceState(null,"","#"+p)}
 function arrancar(){if(!E.ok)return ir("login");if(!E.nombre)return pintarBienv();
  const h=location.hash.slice(1);ir(["metodo","zonas","extras","fotos","detective","yo"].includes(h)?h:"hoy")}
 
